@@ -5,6 +5,8 @@ handoff.md
 *review*.md
 *Data*.md
 *Setup*.md
+*.backup.md
+!docs/*.md
 
 # OS & Editor files
 .DS_Store
@@ -16,3 +18,9 @@ node_modules/
 .next/
 out/
 .env*
+
+# ESP32 PlatformIO build outputs and local device backups
+.pio/
+hardware/esp32-controller/.local/
+hardware/esp32-controller/include/secrets.h
+hardware/esp32-controller/include/adb_keys.h
