@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel-NAS — Zero-subscription cloud backup from a salvaged Google Pixel</title>
+  <meta name="description" content="Turn a legacy Google Pixel into an always-on, E2E-encrypted backup node using Resilio Sync and a hardened Termux V4 dashboard. 111,556 photos and videos archived.">
+  <meta property="og:title" content="Pixel-NAS — Zero-subscription cloud backup">
+  <meta property="og:description" content="Salvaged Google Pixel + Resilio Sync + Termux V4 storage watchdog. ~1.8–2.2 TB active archive with zero monthly cloud rent.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="28" rx="4" fill="currentColor"/>
+          <rect x="7" y="8" width="10" height="20" rx="2" fill="#2563eb"/>
+          <rect x="20" y="11" width="2.4" height="6" rx="1.2" fill="#f59e0b"/>
+          <path d="M19 25h10.5a4.5 4.5 0 0 0 .4-9A6.5 6.5 0 0 0 17.5 14a4 4 0 0 0-3 3.9" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="var(--surface)"/>
+          <path d="m21.5 21.2 2.2 2.2 4.3-4.5" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Pixel-NAS
+      </a>
+
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#pipeline">Pipeline</a>
+        <a href="#watchdog">Watchdog</a>
+        <a href="#savings">Cost</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#gallery">Hardware</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+        </button>
+        <a class="btn btn-sm" href="https://github.com/mehuljain866/Pixel-NAS/blob/main/docs/SETUP.md">Setup Guide</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/mehuljain866/Pixel-NAS">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="pulse-dot"></span> 111,556 photos &amp; videos · ~1.8–2.2 TB active</div>
+          <h1 class="hero-title">Zero-subscription backup.<br><span>On a Pixel you already have.</span></h1>
+          <p class="hero-lead">Pixel-NAS turns a legacy Google Pixel into an always-on backup node. Your phones and PCs sync over E2E-encrypted Wi-Fi via Resilio Sync, the Pixel uploads to Google Photos, and a Termux V4 watchdog protects the buffer.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#get-started">Start the setup guide →</a>
+            <a class="btn" href="#pipeline">Explore the pipeline</a>
+          </div>
+          <div class="hero-meta">
+            <span><b>Pixel 1:</b> Original Quality</span>
+            <span><b>Pixel 2–5:</b> Storage Saver</span>
+            <span><b>Guard:</b> 55 GiB latch</span>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="Animated Pixel-NAS backup diagram">
+          <svg viewBox="0 0 380 260" fill="none">
+            <defs>
+              <linearGradient id="hc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+              <linearGradient id="ha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#fb923c"/></linearGradient>
+            </defs>
+            <circle cx="190" cy="130" r="108" stroke="url(#hc)" stroke-width="1.3" stroke-dasharray="5 9" opacity="0.45">
+              <animateTransform attributeName="transform" type="rotate" from="0 190 130" to="360 190 130" dur="36s" repeatCount="indefinite"/>
+            </circle>
+            <!-- Phone -->
+            <rect x="74" y="48" width="96" height="164" rx="20" fill="var(--ink)"/>
+            <rect x="82" y="64" width="80" height="132" rx="12" fill="#0f172a"/>
+            <rect x="170" y="92" width="6.5" height="28" rx="3.2" fill="url(#ha)"/>
+            <rect x="170" y="130" width="5.5" height="40" rx="2.7" fill="#64748b"/>
+            <rect x="108" y="55" width="28" height="3.5" rx="1.7" fill="#64748b" opacity="0.6"/>
+            <!-- Live tiles -->
+            <rect x="94" y="79" width="25" height="25" rx="6" fill="#38bdf8"><animate attributeName="opacity" values="0.45;1;0.45" dur="2.6s" begin="0s" repeatCount="indefinite"/></rect>
+            <rect x="125" y="79" width="25" height="25" rx="6" fill="#60a5fa"><animate attributeName="opacity" values="0.45;1;0.45" dur="2.6s" begin="0.4s" repeatCount="indefinite"/></rect>
+            <rect x="94" y="110" width="25" height="25" rx="6" fill="#f59e0b"><animate attributeName="opacity" values="0.45;1;0.45" dur="2.6s" begin="0.8s" repeatCount="indefinite"/></rect>
+            <rect x="125" y="110" width="25" height="25" rx="6" fill="#34d399"><animate attributeName="opacity" values="0.45;1;0.45" dur="2.6s" begin="1.2s" repeatCount="indefinite"/></rect>
+            <rect x="94" y="141" width="25" height="25" rx="6" fill="#818cf8"><animate attributeName="opacity" values="0.45;1;0.45" dur="2.6s" begin="1.6s" repeatCount="indefinite"/></rect>
+            <rect x="125" y="141" width="25" height="25" rx="6" fill="#38bdf8"><animate attributeName="opacity" values="0.45;1;0.45" dur="2.6s" begin="2.0s" repeatCount="indefinite"/></rect>
+            <!-- Storage bar -->
+            <rect x="94" y="177" width="56" height="6" rx="3" fill="#334155"/>
+            <rect x="94" y="177" width="28" height="6" rx="3" fill="url(#hc)"><animate attributeName="width" values="12;50;14" dur="5.2s" repeatCount="indefinite"/></rect>
+            <!-- Stream arc -->
+            <path d="M150 96 C188 70, 214 70, 240 100" stroke="url(#hc)" stroke-width="2.5" stroke-dasharray="4 6" stroke-linecap="round"/>
+            <circle cx="0" cy="0" r="5" fill="#38bdf8" opacity="0">
+              <animateMotion dur="2s" begin="0s" repeatCount="indefinite" path="M150 96 C188 70, 214 70, 240 100"/>
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2s" begin="0s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="0" cy="0" r="5" fill="#fbbf24" opacity="0">
+              <animateMotion dur="2s" begin="1s" repeatCount="indefinite" path="M150 96 C188 70, 214 70, 240 100"/>
+              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2s" begin="1s" repeatCount="indefinite"/>
+            </circle>
+            <!-- Cloud -->
+            <path d="M214 168h78c20 0 34-14 34-31 0-16-12-29-28-31-5-22-24-37-47-37-25 0-46 18-50 42-13 3-22 14-22 27 0 17 15 30 35 30Z" fill="var(--surface)" stroke="url(#hc)" stroke-width="4" stroke-linejoin="round"/>
+            <path d="m234 128 15 15 30-31" stroke="#10b981" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="art-caption">
+            <span>aes-256 p2p · receive-only</span>
+            <span>₹0 / mo*</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What runs today -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">What runs today</div>
+          <h2>Measured on real hardware.</h2>
+        </div>
+        <div class="status-grid">
+          <div class="card"><h3>111,556 items archived</h3><p>Active library of ~1.8–2.2 TB across multiple devices, dating back to 2007–2008.</p><span class="pill green"><i></i>Verified</span></div>
+          <div class="card"><h3>Pixel 1 (2016)</h3><p>Grandfathered unlimited Original Quality backup for uncompressed photos and 4K video.</p><span class="pill green"><i></i>Best Tier</span></div>
+          <div class="card"><h3>Pixel 2–5</h3><p>Unlimited Storage Saver backup (16 MP photos, 1080p video) on affordable used hardware.</p><span class="pill blue"><i></i>Supported</span></div>
+          <div class="card"><h3>Resilio P2P Sync</h3><p>End-to-end encrypted AES-128/256 transfer over LAN Wi-Fi or global WAN relays.</p><span class="pill green"><i></i>Works</span></div>
+          <div class="card"><h3>V4 Dashboard &amp; Guard</h3><p>Native Node fs.statfs telemetry, SHA-256 SQLite ledger, 48 GiB warn / 55 GiB latch.</p><span class="pill blue"><i></i>Hardened</span></div>
+          <div class="card"><h3>Companion Ecosystem</h3><p>Pixel-Streamer (Android TV), BitStream (arbitrary files), and ESP32 ADB controller.</p><span class="pill amber"><i></i>Ecosystem</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Pipeline -->
+    <section class="section alt" id="pipeline">
+      <div class="container">
+        <div class="pipeline-controls">
+          <div class="sec-head" style="margin-bottom:0">
+            <div class="sec-kicker">How it works</div>
+            <h2>Interactive backup pipeline</h2>
+            <p>Click any stage or let it cycle to see what moves across the network and on the Pixel.</p>
+          </div>
+          <button class="btn btn-sm" id="pipeToggle" type="button">Pause cycle</button>
+        </div>
+
+        <div class="stage-tabs" id="stageTabs"></div>
+        <div class="stage-detail" id="stageDetail"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Watchdog Simulator -->
+    <section class="section" id="watchdog">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">V4 Reliability</div>
+          <h2>Try the 55 GiB storage watchdog</h2>
+          <p>Filling an Android phone to 0 KB free crashes SQLite and forces a factory reset. Drag the slider to see how the latched stop guard behaves.</p>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-top">
+            <div>
+              <div class="sim-readout"><span id="simGb">24.0</span><small>/ 64 GiB used</small></div>
+            </div>
+            <span class="pill green" id="simPill"><i></i><span id="simState">HEALTHY</span></span>
+          </div>
+
+          <div class="sim-bar-track">
+            <div class="sim-bar-fill" id="simFill"></div>
+            <div class="thresh" style="left:75%; background:var(--amber)"><span style="top:34px; transform:translateX(-82%); color:var(--amber-txt)">48 GiB WARN</span></div>
+            <div class="thresh" style="left:78.1%; background:var(--cobalt)"><span style="top:-22px; transform:translateX(-50%); color:var(--cobalt-txt)">50 GiB RESUME</span></div>
+            <div class="thresh" style="left:85.9%; background:var(--red)"><span style="top:34px; transform:translateX(-18%); color:var(--red-txt)">55 GiB PAUSE</span></div>
+          </div>
+
+          <input class="sim-slider" id="simSlider" type="range" min="4" max="62" step="0.5" value="24" aria-label="Simulated storage used in GiB">
+
+          <div class="sim-actions">
+            <div class="preset-row">
+              <button class="chip-btn" type="button" data-gb="24">Normal (24 GiB)</button>
+              <button class="chip-btn" type="button" data-gb="49.5">Warning (49.5 GiB)</button>
+              <button class="chip-btn" type="button" data-gb="56.5">Trip guard (56.5 GiB)</button>
+              <button class="chip-btn" type="button" data-gb="18">After cleanup (18 GiB)</button>
+            </div>
+            <button class="btn btn-sm" id="ackBtn" type="button" disabled>Acknowledge resume</button>
+          </div>
+
+          <div class="sim-log" id="simLog">Monitoring buffer via native Node fs.statfs. No auto-delete exists anywhere in Pixel-NAS.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Cost Calculator -->
+    <section class="section alt" id="savings">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Cloud economics</div>
+          <h2>What subscriptions cost over time</h2>
+          <p>Compare recurring cloud storage plans against a salvaged Pixel node and see how long providers wait before deleting unpaid data.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+              <strong style="font-size:13px; font-family:var(--mono); color:var(--muted);">CHOOSE PLAN</strong>
+              <div>
+                <button class="chip-btn active" type="button" id="curInr">INR ₹</button>
+                <button class="chip-btn" type="button" id="curUsd">USD $</button>
+              </div>
+            </div>
+            <div class="plan-pills" id="planPills">
+              <button class="chip-btn active" type="button" data-inr="1300" data-usd="15" data-name="Google One 2 TB">Google One 2 TB</button>
+              <button class="chip-btn" type="button" data-inr="749" data-usd="10" data-name="iCloud+ 2 TB">iCloud+ 2 TB</button>
+              <button class="chip-btn" type="button" data-inr="990" data-usd="12" data-name="Dropbox Plus">Dropbox Plus</button>
+            </div>
+            <label style="display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-bottom:6px;">
+              <span>Horizon</span><strong id="yrLabel" style="color:var(--ink); font-family:var(--mono);">10 years</strong>
+            </label>
+            <input class="sim-slider" id="yrSlider" type="range" min="1" max="15" value="10" aria-label="Years horizon">
+
+            <div class="bar-row">
+              <div class="lbl"><span id="planLbl">Google One 2 TB</span><span id="planTotal" style="color:var(--amber-txt);">₹1,56,000+</span></div>
+              <div class="bar-track"><div class="bar-fill" id="planBar" style="width:100%; background:linear-gradient(90deg,var(--amber),var(--orange));"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="lbl"><span>Pixel-NAS cloud cost*</span><span style="color:var(--emerald-txt);" id="pnasLbl">₹0 / mo</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:3%; background:var(--emerald);"></div></div>
+            </div>
+
+            <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--line);">
+              <div style="font-size:12.5px; color:var(--muted);">Recurring subscription fees avoided</div>
+              <div class="calc-big" id="savedBig">₹1,56,000</div>
+              <div style="font-size:12px; color:var(--muted);">*Excludes one-time used Pixel + 5W charger. Keep independent 3-2-1 master backups.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <strong style="font-size:13px; font-family:var(--mono); color:var(--muted);">IF YOU STOP PAYING (GRACE BEFORE PURGE)</strong>
+            <div class="grace-list">
+              <div class="grace-row"><strong>iCloud+</strong><div class="grace-track"><div class="grace-fill" style="width:3%; background:var(--red)"></div></div><span style="color:var(--red-txt)">None guar.</span></div>
+              <div class="grace-row"><strong>Backblaze B2</strong><div class="grace-track"><div class="grace-fill" style="width:6%; background:var(--red)"></div></div><span>44–45 days</span></div>
+              <div class="grace-row"><strong>pCloud</strong><div class="grace-track"><div class="grace-fill" style="width:6%; background:var(--orange)"></div></div><span>45 days</span></div>
+              <div class="grace-row"><strong>Amazon</strong><div class="grace-track"><div class="grace-fill" style="width:25%; background:var(--amber)"></div></div><span>6 months</span></div>
+              <div class="grace-row"><strong>OneDrive</strong><div class="grace-track"><div class="grace-fill" style="width:25%; background:var(--amber)"></div></div><span>6 months</span></div>
+              <div class="grace-row"><strong>Google One</strong><div class="grace-track"><div class="grace-fill" style="width:100%; background:var(--cobalt)"></div></div><span>2 years</span></div>
+            </div>
+            <div class="notice" style="margin-top:20px;">
+              <strong>3-2-1 boundary:</strong> Pixel-NAS is an ingestion bridge into Google Photos, not a replacement for an offline drive or local NAS copy of irreplaceable masters.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Benchmarks -->
+    <section class="section" id="benchmarks">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Real telemetry</div>
+          <h2>45.3-hour unplugged endurance test</h2>
+          <p>Pixel 2 XL run with Always-On Display kept active, live LAN sync, a 35.3 GB purge mid-run, and a 6.57 GB 1080p video burst. Click or hover any point.</p>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-tile"><div class="k">Unplugged runtime</div><div class="v">45.3+ hrs</div></div>
+          <div class="stat-tile"><div class="k">Idle / ambient</div><div class="v">~1.46%/hr</div></div>
+          <div class="stat-tile"><div class="k">Heavy video burst</div><div class="v">~9.4%/hr</div></div>
+          <div class="stat-tile"><div class="k">Battery temp</div><div class="v">67–79°F</div></div>
+          <div class="stat-tile"><div class="k">Peak Wi-Fi sync</div><div class="v">150 Mbps</div></div>
+        </div>
+
+        <div class="chart-card">
+          <svg id="benchSvg" viewBox="0 0 920 280" role="img" aria-label="Interactive 45.3 hour battery and storage benchmark chart"></svg>
+          <div class="chart-tip" id="benchTip">
+            <strong id="btLbl">Mon, Aug 17 · 0.0h — Unplugged from 7.5W adapter</strong>
+            <span id="btVals">Battery: 97% · Buffer: 56.9 GB · Temp: —</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Hardware Gallery -->
+    <section class="section alt" id="gallery">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Proof &amp; build</div>
+          <h2>Real hardware, real screenshots.</h2>
+          <p>Click any photo to inspect full size.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <button class="shot" type="button" data-src="assets/wall-mount.jpg" data-cap="V3 wall-mounted Pixel-NAS node with coiled USB-C cable and low-wattage adapter.">
+            <img src="assets/wall-mount.jpg" alt="Wall-mounted Pixel-NAS node">
+            <div class="shot-cap"><strong>V3 Wall-Mount Node</strong><span>Single outlet, coiled USB-C, zero desk clutter</span></div>
+          </button>
+          <button class="shot" type="button" data-src="assets/photo-frame.jpg" data-cap="Desk stand form factor doubling as an ambient photo frame while syncing.">
+            <img src="assets/photo-frame.jpg" alt="Pixel-NAS on a photo frame desk stand">
+            <div class="shot-cap"><strong>Desk Photo-Frame Mode</strong><span>Ambient display stand for shelf placement</span></div>
+          </button>
+          <button class="shot" type="button" data-src="assets/workflow-v2.jpg" data-cap="V2/V3 wireless setup: three devices syncing over Wi-Fi into the Pixel node.">
+            <img src="assets/workflow-v2.jpg" alt="Multi-device wireless backup workflow">
+            <div class="shot-cap"><strong>Wireless Multi-Device Flow</strong><span>Phone, tablet, and laptop feeding one node</span></div>
+          </button>
+          <button class="shot contain" type="button" data-src="assets/stats-111k.jpg" data-cap="Google Photos confirmation screenshot: 111,556 photos and videos backed up (~1.8–2.2 TB projected).">
+            <img src="assets/stats-111k.jpg" alt="111,556 photos and videos backed up">
+            <div class="shot-cap"><strong>111,556 Items Backed Up</strong><span>Verified Google Photos count (Nov 10, 2026)</span></div>
+          </button>
+          <button class="shot tall" type="button" data-src="assets/cleanup-91gb.jpg" data-cap="Single Google Photos Free Up Space cleanup reclaiming 91.74 GB from a primary phone.">
+            <img src="assets/cleanup-91gb.jpg" alt="91.74 GB freed in one session">
+            <div class="shot-cap"><strong>91.74 GB Reclaimed</strong><span>Single Free Up Space session on main phone</span></div>
+          </button>
+          <button class="shot tall" type="button" data-src="assets/widgets.jpg" data-cap="On-device KWGT telemetry widgets showing storage usage, battery level, and discharge curve.">
+            <img src="assets/widgets.jpg" alt="Pixel home screen KWGT widgets">
+            <div class="shot-cap"><strong>On-Device KWGT Widgets</strong><span>Live storage and battery graph on home screen</span></div>
+          </button>
+        </div>
+
+        <!-- Timeline -->
+        <div style="margin-top:44px;">
+          <div class="sec-kicker">Evolution</div>
+          <h3 style="margin:0 0 18px; font-family:var(--disp); font-size:1.5rem;">From wired prototype to hardened appliance</h3>
+          <div class="timeline">
+            <div class="tl-item"><div class="tl-ver">V1 · Feb–Apr 2024</div><h3>Wired prototype</h3><p>Boot-looped Pixel 2 XL tethered over USB 2.0 twice (Phone → Laptop → Pixel). Slow and manual.</p></div>
+            <div class="tl-item"><div class="tl-ver">V2 · Apr–May 2025</div><h3>Wireless Wi-Fi sync</h3><p>Resilio Sync replaced cables; proved the setup by moving 80 GB of 4K drone footage over Wi-Fi.</p></div>
+            <div class="tl-item"><div class="tl-ver">V3 · All-in-One</div><h3>Hands-off node</h3><p>Smart plug 20–80% cycling, geofence triggers, wall-mounted form factor, and KWGT telemetry.</p></div>
+            <div class="tl-item"><div class="tl-ver">V4 · Hardened</div><h3>Reliability &amp; guard</h3><p>Native fs.statfs watchdog, 55 GiB stop latch, SHA-256 SQLite ledger, auth tokens, and CI tests.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Companion Ecosystem -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Companion tools</div>
+          <h2>Built around the same archive</h2>
+        </div>
+        <div class="status-grid">
+          <a class="card" href="https://github.com/mehuljain866/Pixel-Streamer">
+            <h3>Pixel-Streamer →</h3>
+            <p>Native Android TV &amp; tablet player that streams shared Google Photos album links with zero Google login on shared TVs.</p>
+            <span class="pill blue"><i></i>Playback</span>
+          </a>
+          <a class="card" href="https://github.com/mehuljain866/BitStream">
+            <h3>BitStream →</h3>
+            <p>Encodes arbitrary ZIPs, codebases, and documents losslessly into FFV1 video containers for byte-for-byte backup.</p>
+            <span class="pill green"><i></i>Arbitrary files</span>
+          </a>
+          <div class="card">
+            <h3>ESP32 ADB Controller</h3>
+            <p>In-progress ESP32-D0WD-V3 board with 128×64 OLED to wake, sleep, and run timed wireless sync cycles.</p>
+            <span class="pill amber"><i></i>In progress</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Band -->
+    <section class="cta-band" id="get-started">
+      <div class="container cta-inner">
+        <div>
+          <h2>Build your node in 15 minutes.</h2>
+          <p>Prep Termux, pair a Receive-Only Resilio folder, launch the V4 dashboard, and plug into a 5W smart-plug charger. Full step-by-step screenshots are in the setup guide.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="https://github.com/mehuljain866/Pixel-NAS/blob/main/docs/SETUP.md">Open Setup Guide →</a>
+            <a class="btn" style="background:transparent; color:#fff; border-color:rgba(255,255,255,0.28);" href="https://github.com/mehuljain866/Pixel-NAS">View on GitHub</a>
+          </div>
+        </div>
+        <div class="code-box">
+          <button class="copy-btn" type="button" id="copyCmd">Copy</button>
+          <pre id="installPre">cd ~/
+git clone https://github.com/mehuljain866/Pixel-NAS.git
+cd Pixel-NAS/dashboard
+bash install.sh
+npm start</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div>Built by <strong>Mehul Jain</strong> (<a href="https://github.com/mehuljain866" style="color:var(--cobalt-txt)">@mehuljain866</a>) · MIT (code) / CC BY-NC 4.0 (docs)</div>
+      <div class="foot-links">
+        <a href="https://github.com/mehuljain866/Pixel-NAS/blob/main/docs/SETUP.md">Setup</a>
+        <a href="https://github.com/mehuljain866/Pixel-NAS/blob/main/docs/ARCHITECTURE.md">Architecture</a>
+        <a href="https://github.com/mehuljain866/Pixel-NAS/blob/main/docs/HARDWARE_AND_BENCHMARKS.md">Benchmarks</a>
+        <a href="https://github.com/mehuljain866/Pixel-NAS/blob/main/docs/SECURITY.md">Security</a>
+        <a href="https://github.com/mehuljain866/Pixel-NAS/blob/main/docs/RECOVERY.md">Recovery</a>
+        <a href="https://github.com/mehuljain866/Pixel-NAS">GitHub</a>
+      </div>
+    </div>
+    <div class="container" style="margin-top:12px; font-size:12px;">
+      Independent open-source research project. Not affiliated with Google LLC, Alphabet Inc., or Resilio Inc. Legacy Original Quality applies exclusively to Google Pixel 1 (2016); Pixel 2–5 receive Storage Saver.
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <figure>
+      <img id="lbImg" src="" alt="">
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
