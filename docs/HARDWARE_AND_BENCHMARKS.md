@@ -108,7 +108,7 @@ Production usage statistics gathered over extended operational testing show the 
 | Metric | Value | Operational Details |
 | :--- | :--- | :--- |
 | **Continuous Operational Runtime** | **18+ months** | Ongoing production operation across multiple daily devices |
-| **Total Verified Backups** | **111,556 photos/videos (~1.8–2.2 TB)** | Empirical volume includes 4K/1080p video, RAW camera captures, and photos (as of November 2026) |
+| **Total Verified Backups** | **114,850 photos/videos (~1.8–2.2 TB)** | Empirical volume includes 4K/1080p video, RAW camera captures, and photos (as of December 19, 2026) |
 | **Edge-Case Storage Lockdowns** | **4 full factory resets** | Historical incidents where storage overfilled to 23 KB before implementing the 55GB auto-kill switch |
 | **Full Disaster Recovery Time** | **~30–45 minutes** | ~5 min for automated Termux scripts; ~25–40 min for sideloading pinned APKs (APKMirror/local backup), Android permission grants, NetGuard rules, and Resilio/Partner Sharing re-linking |
 
@@ -226,7 +226,7 @@ While the Pixel 2 XL can still install modern Google Photos updates from the Pla
 * **The Empirical Proof (Samsung Galaxy Tab 3 Neo on Android 4.2.2):** 
   To test the absolute lower limits of Google Photos' backend longevity, I tested an ancient **Samsung Galaxy Tab 3 Neo** running **Android 4.2.2 (Jelly Bean)** — an operating system released over a decade ago (~2014) and **seven major Android generations older than Android 11**.
   - It runs a legacy pre-2020 build of Google Photos (from back when the app still featured the original sharp, geometric pinwheel logo prior to the rounded redesign).
-  - Given that my account holds **over 111,000 photos and videos (~2 TB)**, the tablet's aging hardware takes hours to load and index the massive remote catalog in the UI.
+  - Given that my account holds **over 114,000 photos and videos (~2 TB)**, the tablet's aging hardware takes hours to load and index the massive remote catalog in the UI.
   - **Yet, the core upload pipeline still works:** The app successfully authenticates with Google's servers, reads local media, and uploads photos to Google Photos in 2026.
   - If Google continues to maintain backend API compatibility for an Android 4.2.2 client from 2014, **Android 11 on the Pixel 2 XL has an enormous operational runway ahead** — easily many years before legacy upload endpoints are deprecated.
 

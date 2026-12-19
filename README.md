@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.svg">
-    <img src="assets/readme/hero-light.svg" width="100%" alt="Pixel-NAS: Zero-subscription cloud backup from a salvaged Google Pixel. Devices sync over E2E-encrypted Wi-Fi via Resilio Sync, the Pixel uploads to Google Photos, and a Termux V4 watchdog guards the buffer. 111,556 photos and videos archived (~1.8–2.2 TB).">
+    <img src="assets/readme/hero-light.svg" width="100%" alt="Pixel-NAS: Zero-subscription cloud backup from a salvaged Google Pixel. Devices sync over E2E-encrypted Wi-Fi via Resilio Sync, the Pixel uploads to Google Photos, and a Termux V4 watchdog guards the buffer. 114,850 photos and videos archived (~1.8–2.2 TB).">
   </picture>
 </p>
 
@@ -17,7 +17,7 @@
 
 | | What it means |
 | :--- | :--- |
-| **111,556 items archived** | Active library of **~1.8–2.2 TB** across multiple devices, dating back to 2007–2008 |
+| **114,850 items archived** | Active library of **~1.8–2.2 TB** across multiple devices, dating back to 2007–2008 |
 | **E2E peer-to-peer sync** | Resilio Sync (AES-128/256) moves media over local Wi-Fi or global WAN into a **receive-only** folder |
 | **Two Pixel quality tiers** | **Pixel 1 (2016)** gets unlimited Original Quality. **Pixel 2–5** upload at Storage Saver (16 MP photos, 1080p video) |
 | **Hardened V4 dashboard** | Native Node `fs.statfs` telemetry, optional SHA-256 SQLite ledger, **48 GiB warn / 55 GiB latched stop** |
@@ -149,12 +149,12 @@ Subscriptions rent access to old memories. Over 10 years, a 2 TB Google One plan
 
 ### Current scale & empirical data
 
-This setup currently manages **111,556 photos and videos (~1.8–2.2 TB)** across multiple devices over Wi-Fi, with archives reaching back to 2007–2008.
+This setup currently manages **114,850 photos and videos (~1.8–2.2 TB)** across multiple devices over Wi-Fi, with archives reaching back to 2007–2008.
 
-<sub>Volume projection based on a real-world sample of 5,722 items totaling 91.74 GB (~16.03 MB/item, driven by high-res phone media, RAW captures, and long 1080p/DJI video), measured November 10, 2026.</sub>
+<sub>Volume projection based on a real-world sample of 5,722 items totaling 91.74 GB (~16.03 MB/item, driven by high-res phone media, RAW captures, and long 1080p/DJI video); item count updated December 19, 2026.</sub>
 
 <div align="center">
-  <img src="assets/stats_111k.jpg" width="46%" style="border-radius: 12px; margin: 10px auto;" alt="Google Photos confirmation: 111,556 photos & videos backed up" />
+  <img src="assets/stats_114k.png" width="46%" style="border-radius: 12px; margin: 10px auto;" alt="Google Photos confirmation: 114,850 photos & videos backed up" />
 </div>
 
 ## Real-world endurance & hardware build
