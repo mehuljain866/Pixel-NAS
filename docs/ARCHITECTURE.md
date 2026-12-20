@@ -9,13 +9,13 @@ Source devices
     |
     | Resilio Sync (existing configuration)
     v
-Pixel receive-only directory (PIXEL_NAS_INBOX_DIR; configured by the operator)
+Pixel receive-only directory (PIXEL_NAS_INBOX_DIR, configured by the operator)
     |
     +--> Ingestion scanner
     |      - respects config/IgnoreList.txt
     |      - skips symlinks and unstable files
     |      - records size, modification time and SHA-256 in SQLite
-    - caps checksum work at 512 MiB per scan by default; scans run every five minutes by default
+    - caps checksum work at 512 MiB per scan by default, running every five minutes
     |      - keeps an append-only event history
     |
     +--> Google Photos (existing application / account)
@@ -32,10 +32,10 @@ Dashboard PWA --> authenticated /api/* endpoints --> read-only telemetry and led
 
 ## Ingestion states
 
-- `observed`: file found; the stability window has not elapsed.
-- `locally_verified`: file remained stable during SHA-256 calculation; this confirms the local copy only.
-- `cleanup_candidate`: an operator manually attested that the matching cloud item was found. It remains a review candidate, not a deletion command.
-- `missing`: file disappeared from the inbox. This state is never interpreted as successful cloud upload.
+- `observed`: file found, and the stability window has not elapsed yet.
+- `locally_verified`: file remained stable during SHA-256 calculation. This confirms the local copy only.
+- `cleanup_candidate`: an operator manually attested that the matching cloud item was found. It remains a review candidate and never triggers automatic deletion.
+- `missing`: file disappeared from the inbox. This state is not treated as a successful cloud upload.
 
 If a file changes, its local checksum and any previous cloud attestation are invalidated. A new stable scan is required.
 

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pixel-NAS — Zero-subscription cloud backup from a salvaged Google Pixel</title>
-  <meta name="description" content="Turn a legacy Google Pixel into an always-on, E2E-encrypted backup node using Resilio Sync and a hardened Termux V4 dashboard. 114,850 photos and videos archived.">
-  <meta property="og:title" content="Pixel-NAS — Zero-subscription cloud backup">
-  <meta property="og:description" content="Salvaged Google Pixel + Resilio Sync + Termux V4 storage watchdog. ~1.8–2.2 TB active archive with zero monthly cloud rent.">
+  <title>Pixel-NAS: cloud backup from a salvaged Google Pixel</title>
+  <meta name="description" content="Turn a legacy Google Pixel into an always-on encrypted backup node using Resilio Sync and a Termux V4 dashboard. 114,850 photos and videos archived.">
+  <meta property="og:title" content="Pixel-NAS: cloud backup from a salvaged Pixel">
+  <meta property="og:description" content="Salvaged Google Pixel, Resilio Sync, and Termux V4 storage watchdog. About 1.8 to 2.2 TB active archive with no monthly cloud fee.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -49,9 +49,9 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow"><span class="pulse-dot"></span> 114,850 photos &amp; videos · ~1.8–2.2 TB active</div>
-          <h1 class="hero-title">Zero-subscription backup.<br><span>On a Pixel you already have.</span></h1>
-          <p class="hero-lead">Pixel-NAS turns a legacy Google Pixel into an always-on backup node. Your phones and PCs sync over E2E-encrypted Wi-Fi via Resilio Sync, the Pixel uploads to Google Photos, and a Termux V4 watchdog protects the buffer.</p>
+          <div class="eyebrow"><span class="pulse-dot"></span> 114,850 photos &amp; videos, ~1.8–2.2 TB active</div>
+          <h1 class="hero-title">Cloud backup<br><span>from an old Pixel.</span></h1>
+          <p class="hero-lead">Pixel-NAS turns a salvaged Google Pixel into an always-on backup node. Phones and PCs sync over encrypted Wi-Fi via Resilio Sync, the Pixel uploads to Google Photos, and a Termux V4 watchdog protects internal storage.</p>
           <div class="hero-ctas">
             <a class="btn btn-primary" href="#get-started">Start the setup guide →</a>
             <a class="btn" href="#pipeline">Explore the pipeline</a>
@@ -103,7 +103,7 @@
             <path d="m234 128 15 15 30-31" stroke="#10b981" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <div class="art-caption">
-            <span>aes-256 p2p · receive-only</span>
+            <span>aes-256 p2p, receive-only</span>
             <span>₹0 / mo*</span>
           </div>
         </div>
@@ -114,15 +114,15 @@
     <section class="section">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-kicker">What runs today</div>
-          <h2>Measured on real hardware.</h2>
+          <div class="sec-kicker">Current status</div>
+          <h2>Running on real hardware.</h2>
         </div>
         <div class="status-grid">
           <div class="card"><h3>114,850 items archived</h3><p>Active library of ~1.8–2.2 TB across multiple devices, dating back to 2007–2008.</p><span class="pill green"><i></i>Verified</span></div>
           <div class="card"><h3>Pixel 1 (2016)</h3><p>Grandfathered unlimited Original Quality backup for uncompressed photos and 4K video.</p><span class="pill green"><i></i>Best Tier</span></div>
           <div class="card"><h3>Pixel 2–5</h3><p>Unlimited Storage Saver backup (16 MP photos, 1080p video) on affordable used hardware.</p><span class="pill blue"><i></i>Supported</span></div>
           <div class="card"><h3>Resilio P2P Sync</h3><p>End-to-end encrypted AES-128/256 transfer over LAN Wi-Fi or global WAN relays.</p><span class="pill green"><i></i>Works</span></div>
-          <div class="card"><h3>V4 Dashboard &amp; Guard</h3><p>Native Node fs.statfs telemetry, SHA-256 SQLite ledger, 48 GiB warn / 55 GiB latch.</p><span class="pill blue"><i></i>Hardened</span></div>
+          <div class="card"><h3>V4 Dashboard &amp; Guard</h3><p>Node fs.statfs telemetry, SHA-256 SQLite ledger, 48 GiB warn and 55 GiB stop latch.</p><span class="pill blue"><i></i>V4</span></div>
           <div class="card"><h3>Companion Ecosystem</h3><p>Pixel-Streamer (Android TV), BitStream (arbitrary files), and ESP32 ADB controller.</p><span class="pill amber"><i></i>Ecosystem</span></div>
         </div>
       </div>
@@ -241,7 +241,7 @@
               <div class="grace-row"><strong>Google One</strong><div class="grace-track"><div class="grace-fill" style="width:100%; background:var(--cobalt)"></div></div><span>2 years</span></div>
             </div>
             <div class="notice" style="margin-top:20px;">
-              <strong>3-2-1 boundary:</strong> Pixel-NAS is an ingestion bridge into Google Photos, not a replacement for an offline drive or local NAS copy of irreplaceable masters.
+              <strong>3-2-1 boundary:</strong> Pixel-NAS is an ingestion bridge into Google Photos. Keep an offline drive or local NAS copy of irreplaceable masters.
             </div>
           </div>
         </div>
@@ -268,8 +268,8 @@
         <div class="chart-card">
           <svg id="benchSvg" viewBox="0 0 920 280" role="img" aria-label="Interactive 45.3 hour battery and storage benchmark chart"></svg>
           <div class="chart-tip" id="benchTip">
-            <strong id="btLbl">Mon, Aug 17 · 0.0h — Unplugged from 7.5W adapter</strong>
-            <span id="btVals">Battery: 97% · Buffer: 56.9 GB · Temp: —</span>
+            <strong id="btLbl">Mon, Aug 17 at 0.0h: unplugged from 7.5W adapter</strong>
+            <span id="btVals">Battery: 97%, Buffer: 56.9 GB, Temp: n/a</span>
           </div>
         </div>
       </div>
@@ -279,8 +279,8 @@
     <section class="section alt" id="gallery">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-kicker">Proof &amp; build</div>
-          <h2>Real hardware, real screenshots.</h2>
+          <div class="sec-kicker">Photos</div>
+          <h2>Hardware and screenshots</h2>
           <p>Click any photo to inspect full size.</p>
         </div>
 
@@ -313,13 +313,13 @@
 
         <!-- Timeline -->
         <div style="margin-top:44px;">
-          <div class="sec-kicker">Evolution</div>
-          <h3 style="margin:0 0 18px; font-family:var(--disp); font-size:1.5rem;">From wired prototype to hardened appliance</h3>
+          <div class="sec-kicker">History</div>
+          <h3 style="margin:0 0 18px; font-family:var(--disp); font-size:1.5rem;">Project versions (V1 to V4)</h3>
           <div class="timeline">
-            <div class="tl-item"><div class="tl-ver">V1 · Feb–Apr 2024</div><h3>Wired prototype</h3><p>Boot-looped Pixel 2 XL tethered over USB 2.0 twice (Phone → Laptop → Pixel). Slow and manual.</p></div>
-            <div class="tl-item"><div class="tl-ver">V2 · Apr–May 2025</div><h3>Wireless Wi-Fi sync</h3><p>Resilio Sync replaced cables; proved the setup by moving 80 GB of 4K drone footage over Wi-Fi.</p></div>
-            <div class="tl-item"><div class="tl-ver">V3 · All-in-One</div><h3>Hands-off node</h3><p>Smart plug 20–80% cycling, geofence triggers, wall-mounted form factor, and KWGT telemetry.</p></div>
-            <div class="tl-item"><div class="tl-ver">V4 · Hardened</div><h3>Reliability &amp; guard</h3><p>Native fs.statfs watchdog, 55 GiB stop latch, SHA-256 SQLite ledger, auth tokens, and CI tests.</p></div>
+            <div class="tl-item"><div class="tl-ver">V1 (Feb–Apr 2024)</div><h3>Wired prototype</h3><p>Boot-looped Pixel 2 XL tethered over USB 2.0 twice (Phone to Laptop to Pixel). Slow and manual.</p></div>
+            <div class="tl-item"><div class="tl-ver">V2 (Apr–May 2025)</div><h3>Wireless Wi-Fi sync</h3><p>Resilio Sync replaced cables and moved 80 GB of 4K drone footage over Wi-Fi.</p></div>
+            <div class="tl-item"><div class="tl-ver">V3 (All-in-One)</div><h3>Hands-off node</h3><p>Smart plug 20–80% cycling, geofence triggers, wall-mounted setup, and KWGT telemetry.</p></div>
+            <div class="tl-item"><div class="tl-ver">V4 (Current)</div><h3>Reliability guard</h3><p>Node fs.statfs watchdog, 55 GiB stop latch, SHA-256 SQLite ledger, auth tokens, and CI tests.</p></div>
           </div>
         </div>
       </div>
@@ -377,7 +377,7 @@ npm start</pre>
 
   <footer>
     <div class="container foot-inner">
-      <div>Built by <strong>Mehul Jain</strong> (<a href="https://github.com/mehuljain866" style="color:var(--cobalt-txt)">@mehuljain866</a>) · MIT (code) / CC BY-NC 4.0 (docs)</div>
+      <div>Built by <strong>Mehul Jain</strong> (<a href="https://github.com/mehuljain866" style="color:var(--cobalt-txt)">@mehuljain866</a>), MIT (code) and CC BY-NC 4.0 (docs)</div>
       <div class="foot-links">
         <a href="https://github.com/mehuljain866/Pixel-NAS/blob/main/docs/SETUP.md">Setup</a>
         <a href="https://github.com/mehuljain866/Pixel-NAS/blob/main/docs/ARCHITECTURE.md">Architecture</a>
@@ -388,7 +388,7 @@ npm start</pre>
       </div>
     </div>
     <div class="container" style="margin-top:12px; font-size:12px;">
-      Independent open-source research project. Not affiliated with Google LLC, Alphabet Inc., or Resilio Inc. Legacy Original Quality applies exclusively to Google Pixel 1 (2016); Pixel 2–5 receive Storage Saver.
+      Independent open-source project. Not affiliated with Google LLC, Alphabet Inc., or Resilio Inc. Legacy Original Quality applies exclusively to Google Pixel 1 (2016). Pixel 2–5 receive Storage Saver.
     </div>
   </footer>
 

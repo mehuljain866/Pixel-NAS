@@ -23,8 +23,8 @@ The dashboard no longer requires `android.permission.READ_LOGS`. It does not scr
 
 ## Cloud backup claims
 
-Local SHA-256 verification is not cloud backup verification. The `attest-cloud-backup` endpoint records a manual operator attestation and requires an evidence note; it does not query Google Photos. Do not use this mechanism as an excuse to remove your independent offline copy.
+Local SHA-256 verification is not cloud backup verification. The `attest-cloud-backup` endpoint records a manual operator attestation and requires an evidence note. It does not query Google Photos. Do not use this mechanism as an excuse to remove your independent offline copy.
 
 ## Storage webhook
 
-The stop webhook is a local control surface. Keep its receiver private and verify the MacroDroid action itself. An HTTP success response proves only that the receiver acknowledged a request, not that Resilio has stopped.
+The stop webhook is a local control surface. Keep its receiver private and verify the MacroDroid action itself. An HTTP success response proves only that the receiver answered the request.

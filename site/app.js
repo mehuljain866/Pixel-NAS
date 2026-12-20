@@ -14,10 +14,10 @@
   // ---- Interactive 6-Stage Pipeline ----
   const STAGES = [
     {
-      num: "01", name: "Capture", mini: "Phone · Tablet · PC",
+      num: "01", name: "Capture", mini: "Phone, Tablet, PC",
       title: "Capture on any daily device",
       desc: "Take photos, RAW shots, or 4K videos normally on your iPhone, Android phone, tablet, or laptop. Nothing on your primary camera roll changes.",
-      specs: [["Supported", "iOS · Android · Windows · macOS"], ["Local risk", "Zero changes to originals"], ["Goal", "Temporary local scratchpad"]]
+      specs: [["Supported", "iOS, Android, Windows, macOS"], ["Local risk", "Zero changes to originals"], ["Goal", "Temporary local scratchpad"]]
     },
     {
       num: "02", name: "Trigger", mini: "Geofence / Smart plug",
@@ -199,14 +199,14 @@
 
   // ---- Interactive 45.3h Benchmark SVG Chart ----
   const PTS = [
-    { h: 0.0,   bat: 97, gb: 56.9, temp: "—",              note: "Mon, Aug 17 · Unplugged from 7.5W adapter" },
-    { h: 8.5,   bat: 91, gb: 56.8, temp: "—",              note: "Overnight standby · Always-On Display (0.71%/hr)" },
-    { h: 16.0,  bat: 79, gb: 57.7, temp: "—",              note: "Background P2P LAN sync & media ingestion" },
-    { h: 23.7,  bat: 68, gb: 58.4, temp: "77°F (25°C)",    note: "24-hour milestone: only 29% consumed in 1 day" },
-    { h: 33.4,  bat: 49, gb: 58.4, temp: "67°F (19.4°C)",  note: "Room AC peak · sub-ambient battery temperature" },
-    { h: 34.4,  bat: 45, gb: 23.1, temp: "—",              note: "Storage purged: 35.3 GB cleared via Free Up Space" },
-    { h: 41.1,  bat: 37, gb: 23.2, temp: "—",              note: "Ambient sync baseline before heavy video burst" },
-    { h: 43.75, bat: 12, gb: 29.8, temp: "—",              note: "6.57 GB (30-min 1080p) video burst · steep 25% drain" },
+    { h: 0.0,   bat: 97, gb: 56.9, temp: "n/a",            note: "Mon, Aug 17: unplugged from 7.5W adapter" },
+    { h: 8.5,   bat: 91, gb: 56.8, temp: "n/a",            note: "Overnight standby, Always-On Display (0.71%/hr)" },
+    { h: 16.0,  bat: 79, gb: 57.7, temp: "n/a",            note: "Background P2P LAN sync and media ingestion" },
+    { h: 23.7,  bat: 68, gb: 58.4, temp: "77°F (25°C)",    note: "24-hour milestone: 29% consumed in 1 day" },
+    { h: 33.4,  bat: 49, gb: 58.4, temp: "67°F (19.4°C)",  note: "Room AC peak, lower battery temperature" },
+    { h: 34.4,  bat: 45, gb: 23.1, temp: "n/a",            note: "Storage purged: 35.3 GB cleared via Free Up Space" },
+    { h: 41.1,  bat: 37, gb: 23.2, temp: "n/a",            note: "Ambient sync baseline before heavy video burst" },
+    { h: 43.75, bat: 12, gb: 29.8, temp: "n/a",            note: "6.57 GB (30-min 1080p) video burst, steep 25% drain" },
     { h: 45.3,  bat: 12, gb: 29.8, temp: "79°F (26.1°C)",  note: "15% Resilio safety cutoff halts sync (~6h left)" },
   ];
   const svg = document.getElementById("benchSvg");
@@ -242,8 +242,8 @@
   const btVals = document.getElementById("btVals");
   function showPt(i) {
     const p = PTS[i];
-    btLbl.textContent = `${p.h.toFixed(1)}h — ${p.note}`;
-    btVals.textContent = `Battery: ${p.bat}% · Buffer: ${p.gb} GB · Temp: ${p.temp}`;
+    btLbl.textContent = `${p.h.toFixed(1)}h: ${p.note}`;
+    btVals.textContent = `Battery: ${p.bat}%, Buffer: ${p.gb} GB, Temp: ${p.temp}`;
   }
   svg.querySelectorAll(".bpt").forEach(c => {
     const i = Number(c.dataset.idx);

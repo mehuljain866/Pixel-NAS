@@ -18,11 +18,11 @@
 
 **2. Configure Google Photos (Version Pinning)**
 - **Tested Stable Build:** Sideload and pin **Google Photos v7.5 / 8.0.855792468 (or stable v6.5+ builds)**. Newer Android 14+ UI updates introduce memory-heavy background indexing services and UI bloat that choke older Snapdragon processors during prolonged ingestion. Ensure auto-update is explicitly disabled (`Google Photos on Play Store → ⋮ (top-right) → Uncheck "Enable auto-update"`).
-- Log in with a **dedicated backup Google account** — not your main personal account.
-- **Enable backup for ALL folders.** By default, Google Photos only backs up the device's Camera folder. Since Resilio Sync delivers files into a separate synced folder (not the camera roll), you must manually enable backup for every folder Resilio syncs into: Library → scroll down to your folder → tap the ☁️ cloud icon to enable backup for that folder.
+- Log in with a **dedicated backup Google account** instead of your main personal account.
+- **Enable backup for ALL folders.** By default, Google Photos only backs up the device's Camera folder. Since Resilio Sync delivers files into a separate synced folder, you must manually enable backup for every folder Resilio syncs into: Library → scroll down to your folder → tap the ☁️ cloud icon to enable backup for that folder.
 - **Set backup quality.** On first setup (or after a factory reset), verify the backup quality setting:
-  - Pixel 1: leave at **"Original quality"** — this is the whole point.
-  - Pixel 2–5: switch to **"Storage Saver"** — it still receives the free unlimited perk, just compressed. Once set, it does not revert on its own.
+  - Pixel 1: leave at **"Original quality"**.
+  - Pixel 2–5: switch to **"Storage Saver"** (keeps the free unlimited perk at compressed resolution and does not revert on its own).
   - Path: Profile → Backup → Backup quality
 - Turn on the **30-day auto-purge** for the trash.
 
@@ -38,7 +38,7 @@ When syncing media from your source phone/PC to the Pixel, you can choose betwee
 * **Option 1: Complete `DCIM` Root Sync (Figure 3.1):** 
   - Sync the entire root `DCIM` folder from your main device directly into the `DCIM` folder on the Pixel.
   - *Best for:* Effortless "set-and-forget" automation. Everything saved inside DCIM (camera roll, screenshots, screen recordings) is automatically captured in a single sync share.
-* **Option 2: Granular / Separate Folder Syncs (Figure 3.2):** 
+* **Option 2: Separate Folder Syncs (Figure 3.2):** 
   - Create distinct, separate sync shares for specific folders (e.g., `DCIM/Camera`, `Pictures/Screenshots`, `DJI/Footage`, `Raw_Media`).
   - *Best for:* Precision control. Lets you cherry-pick exactly what gets backed up to Google Photos while preventing cache files, temporary media, or app junk from consuming Pixel buffer space.
 
@@ -53,12 +53,12 @@ When syncing media from your source phone/PC to the Pixel, you can choose betwee
       <td width="50%" align="center" style="border: none; vertical-align: top;">
         <img src="../assets/resilio_dcim.jpg" width="95%" style="border-radius: 12px; margin-bottom: 8px;" alt="DCIM Root Folder Selection" />
         <br />
-        <em><strong>Figure 3.1: Option 1 — Complete DCIM Sync</strong><br />Syncing the entire root DCIM folder for all-in-one camera &amp; screenshot ingestion</em>
+        <em><strong>Figure 3.1: Option 1 (Complete DCIM Sync)</strong><br />Syncing the entire root DCIM folder for all-in-one camera &amp; screenshot ingestion</em>
       </td>
       <td width="50%" align="center" style="border: none; vertical-align: top;">
         <img src="../assets/resilio_specific.jpg" width="95%" style="border-radius: 12px; margin-bottom: 8px;" alt="Specific Folder Selection" />
         <br />
-        <em><strong>Figure 3.2: Option 2 — Granular Folder Syncs</strong><br />Creating separate sync shares for individual directories (Camera, Drone, Raw)</em>
+        <em><strong>Figure 3.2: Option 2 (Separate Folder Syncs)</strong><br />Creating separate sync shares for individual directories (Camera, Drone, Raw)</em>
       </td>
     </tr>
   </table>
@@ -79,7 +79,7 @@ On many Android devices (including Samsung Galaxy), **Quick Share** exhibits dua
 If you sync the entire `/Download/` folder to catch these Quick Share drops, you risk flooding your Pixel buffer with PDFs, APKs, ZIP archives, and work documents. Because Resilio Sync evaluates a local **`IgnoreList`** file inside every synced folder's hidden `.sync/` directory, you can configure Resilio to **blacklist non-media file types** so only photos and videos ever transfer.
 
 > [!NOTE]
-> **Resilio Sync `IgnoreList` Behavior:** Unlike `.gitignore`, Resilio Sync does not support `!` negation/whitelisting. It operates as a strict exclusion blacklist. To sync only media from `Download/`, you place an exclusion list of non-media extensions in the folder's `.sync/IgnoreList` file.
+> **Resilio Sync `IgnoreList` Behavior:** Unlike `.gitignore`, Resilio Sync does not support `!` negation/whitelisting. It uses a strict exclusion blacklist. To sync only media from `Download/`, you place an exclusion list of non-media extensions in the folder's `.sync/IgnoreList` file.
 
 **How to Set Up the `Download/` Folder Filter:**
 1. **Get the Template:** Download or copy the pre-configured [**`config/IgnoreList.txt`**](../config/IgnoreList.txt) template from this repository.
@@ -133,7 +133,7 @@ Open `Resilio Sync → Settings` on the Pixel node and apply the verified produc
 </div>
 
 > 📱 **Primary Daily Driver Configuration Tip (Samsung Galaxy / One UI Battery Management):**
-> While the settings above optimize the always-on Pixel node, keeping Resilio Sync active 24/7 on your primary daily driver may trigger OEM background battery warnings (*"App draining battery in the background"*). On your main phone, you do not need continuous background polling—simply set up an **End-of-Day Batch Sync routine via Samsung Modes & Routines** or use the **Biometric Unlock Trigger** to sync your day's media in a single rapid burst at bedtime. See [Automation & Smart Home Triggers (Section 6)](#6-primary-phone-battery-optimization--biometric-trigger-samsung-routines) and [AUTOMATION_MACROS.md (Section 4)](../AUTOMATION_MACROS.md).
+> While the settings above optimize the always-on Pixel node, keeping Resilio Sync active 24/7 on your primary daily driver may trigger OEM background battery warnings (*"App draining battery in the background"*). On your main phone, set up an **End-of-Day Batch Sync routine via Samsung Modes & Routines** or use the **Biometric Unlock Trigger** to sync your day's media in one burst at bedtime. See [Automation & Smart Home Triggers (Section 6)](#6-primary-phone-battery-optimization--biometric-trigger-samsung-routines) and [AUTOMATION_MACROS.md (Section 4)](../AUTOMATION_MACROS.md).
 
 **4. The Hardware Hack**
 Connect: Wall Outlet → Smart Plug → 5W Charger → USB Hub → Pixel. Verify it says "Charging Slowly."
@@ -143,7 +143,7 @@ Use Samsung Routines, Apple Shortcuts, or MacroDroid to create a trigger: `IF Lo
 
 **6. Setup Partner Sharing (For Backup Notifications)**
 
-Partner Sharing is not a core requirement — the backup works entirely without it. Its purpose is to give you a push notification on your main phone when the Pixel finishes backing up a batch.
+Partner Sharing is optional (the backup works without it). Its purpose is to give you a push notification on your main phone when the Pixel finishes backing up a batch.
 
 > **Note:** Google Photos only supports **one active Partner Sharing relationship at a time.** If you already have one set up, you'll need to remove it first.
 
@@ -179,15 +179,15 @@ If you prefer not to use Partner Sharing, you can use automation apps like Macro
 
 ## How to Verify Your Backup is Working
 
-You need to confirm photos are being uploaded by the **Pixel** (free, no quota used), not silently by your main phone.
+You need to confirm photos are being uploaded by the **Pixel** for free instead of silently by your main phone.
 
-**Step 1 — Disable backup on your main device.** Google Photos on main phone → Profile → Backup → **Backup OFF**. This is mandatory. If both devices have backup enabled simultaneously, you cannot determine which one is actually doing the uploading.
+**Step 1: Disable backup on your main device.** Google Photos on main phone → Profile → Backup → **Backup OFF**. This is mandatory. If both devices have backup enabled simultaneously, you cannot determine which one is actually doing the uploading.
 
-**Step 2 — Check the cloud icon.** On your main phone, open Google Photos and look at recent photos. A small **☁️ cloud icon** on or next to a photo means it has been backed up.
+**Step 2: Check the cloud icon.** On your main phone, open Google Photos and look at recent photos. A small **☁️ cloud icon** on or next to a photo means it has been backed up.
 
-**Step 3 — Deep verification.** Open a recently taken photo → swipe up (or tap the ⓘ info button). You should see both:
-- **"Backed up"** — it's in the cloud
-- **"This item doesn't take up space in your Google Account storage"** — this is the confirmation that it was uploaded by the Pixel's legacy entitlement, not by your main device eating your 15 GB quota
+**Step 3: Deep verification.** Open a recently taken photo → swipe up (or tap the ⓘ info button). You should see both:
+- **"Backed up"**: it is in the cloud
+- **"This item doesn't take up space in your Google Account storage"**: confirms it was uploaded by the Pixel's legacy entitlement without consuming your 15 GB quota
 
 <div align="center">
   <img src="../assets/photos_metadata.jpg" width="30%" style="border-radius: 12px; margin: 5px;" alt="Proof: item doesn't take up storage space" />
@@ -195,21 +195,21 @@ You need to confirm photos are being uploaded by the **Pixel** (free, no quota u
   <img src="../assets/metadata_without_loc.jpg" width="30%" style="border-radius: 12px; margin: 5px;" alt="Metadata preserved without GPS location" />
 </div>
 
-**Step 4 — Cross-check.** Open [photos.google.com](https://photos.google.com) in a desktop browser while logged into the backup account. Confirm recent photos are visibly present.
+**Step 4: Cross-check.** Open [photos.google.com](https://photos.google.com) in a desktop browser while logged into the backup account. Confirm recent photos are visibly present.
 
 **What backup quality should show:**
 - Pixel 1: **"Original quality"** + "doesn't count against storage" ✅
 - Pixel 2–5: **"Storage Saver"** + "doesn't count against storage" ✅ (still free, just compressed)
-- **Any device — bad state:** Any quality + "counts against storage" ❌ — something is misconfigured
+- **Any device (bad state):** Any quality + "counts against storage" ❌ (something is misconfigured)
 
-> **Note:** Google removed the "Unlimited storage" badge from the Google Photos home screen in 2024. Verification must be done via Profile → Backup settings, not the home screen.
+> **Note:** Google removed the "Unlimited storage" badge from the Google Photos home screen in 2024. Verify via Profile → Backup settings.
 
 
 ---
 
 ## Advanced: Headless Node (Broken Screen / No-Touch Operation)
 
-If your Pixel's screen is cracked, unresponsive, or you simply want to run it as a pure background node with zero physical interaction, you can control it entirely over Wi-Fi via ADB — no display or touch needed.
+If your Pixel's screen is cracked, unresponsive, or you want to run it as a background node without touch input, you can control it over Wi-Fi via ADB.
 
 > **Note:** Pixel 1–5 do not support DisplayPort over USB-C, so Samsung DeX-style desktop output is not possible. ADB over Wi-Fi is the alternative.
 
@@ -221,12 +221,12 @@ adb tcpip 5555
 # Disconnect the USB cable. Find the Pixel's local IP in Settings → About → Status → IP address.
 adb connect <pixel-local-ip>:5555
 
-# All future control is now wireless — no USB needed.
+# All future control is wireless (no USB needed).
 ```
 
 **What you can do once connected:**
 - Full screen mirror + touch control via **scrcpy** (free, open source): `scrcpy --tcpip=<pixel-ip>`
-- Run any ADB command wirelessly — install APKs, toggle settings, reboot, etc.
+- Run any ADB command wirelessly (install APKs, toggle settings, reboot, etc.)
 - Set up **Tasker** on the Pixel to auto-restart Resilio Sync or Google Photos if either crashes, keeping the node fully self-healing
 
 **Caveat:** Android blocks certain privacy-sensitive screens during remote casting (e.g., notification shade on some builds, some system settings menus). Test with scrcpy before going fully screenless to confirm all the controls you need are accessible remotely.
@@ -250,27 +250,27 @@ adb connect <pixel-local-ip>:5555
 
 ## Privacy & Encryption
 
-**The local transfer leg (Resilio Sync → Pixel)** is fully End-to-End Encrypted using AES-256. Traffic between your devices is encrypted on the sending device and decrypted only on the receiving device. Nobody — not Resilio, not your ISP, not anyone on your local network — can read it in transit.
+**The local transfer leg (Resilio Sync → Pixel)** is fully End-to-End Encrypted using AES-256. Traffic between your devices is encrypted on the sending device and decrypted only on the receiving device. Resilio, your ISP, and devices on your local network cannot read it in transit.
 
-**The cloud upload leg (Pixel → Google Photos)** is encrypted in transit (TLS/HTTPS) and encrypted at rest on Google's servers (AES-256). However, Google holds the decryption keys. This means Google's systems can technically access your photo content — and they do, intentionally, for the following features:
+**The cloud upload leg (Pixel → Google Photos)** is encrypted in transit (TLS/HTTPS) and encrypted at rest on Google's servers (AES-256). However, Google holds the decryption keys. Google's systems can access your photo content for the following features:
 
-- **Face Grouping** — grouping photos by person
-- **AI-powered search** — searching by object, location, scene, text in image
-- **Memories & highlights** — auto-generated albums and anniversary cards
-- **Gemini integration** — natural language photo queries
+- **Face Grouping**: grouping photos by person
+- **AI-powered search**: searching by object, location, scene, text in image
+- **Memories & highlights**: auto-generated albums and anniversary cards
+- **Gemini integration**: natural language photo queries
 
-This is by design. True End-to-End Encryption on the cloud leg would make all of these features technically impossible. Google's official position (via safety.google) is that server-side AI processing requires access to image content.
+This is by design. True End-to-End Encryption on the cloud leg would make all of these features impossible. Google's official position (via safety.google) is that server-side AI processing requires access to image content.
 
 **Key privacy facts from Google's own documentation:**
-- Face Groups are **private to your account only** — never shared with third parties for identification
+- Face Groups stay **private to your account only** and are never shared with third parties for identification
 - Google **does not use your photos for advertising targeting**
-- You can disable Face Grouping entirely; Google states it deletes the underlying face models when you do
+- You can disable Face Grouping entirely. Google states it deletes the underlying face models when you do
 
 **For users who need stricter privacy:**
-- **[Ente Photos](https://ente.io)** — E2E encrypted cloud storage for photos; self-hostable; photos are encrypted on your device before upload so even Ente cannot access them. Trade-off: no server-side AI features.
-- **[Immich](https://immich.app)** — fully self-hosted; your server, your keys, no external access at all.
+- **[Ente Photos](https://ente.io)**: E2E encrypted cloud storage for photos (also self-hostable). Photos are encrypted on your device before upload so Ente cannot access them. Trade-off: no server-side AI features.
+- **[Immich](https://immich.app)**: fully self-hosted on your own server with your own keys and no external access.
 
-For most users, the Pixel-NAS pipeline is an excellent pragmatic balance — the local transfer is fully E2E encrypted, and Google's photo privacy policy is among the stronger ones in the industry.
+For most users, the Pixel-NAS pipeline is a practical balance: the local transfer is E2E encrypted, and Google's photo privacy policy is among the clearer ones from major providers.
 
 ---
 

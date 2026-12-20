@@ -40,7 +40,7 @@ Root-based modules inject the Pixel 1 device profile directly into the Google Ph
 | **Pixelify Infinity** | LSPosed / Xposed | Hooks only `com.google.android.apps.photos`, preserving system Play Integrity |
 | **GPhotosUnlimited** | Zygisk | Actively maintained standalone Zygisk injection module |
 | **Unlimited-Photos-Storage** | KernelSU / Zygisk | Strong compatibility with KernelSU Next 3.0+ |
-| **Pixelify (Legacy)** | Magisk | Older full-feature suite; prone to bootloops on Android 14+ |
+| **Pixelify (Legacy)** | Magisk | Older full-feature suite, prone to bootloops on Android 14+ |
 
 #### Standard Installation Flow:
 1. Root the secondary device with **Magisk** (with Zygisk enabled) or **KernelSU**.
@@ -49,7 +49,7 @@ Root-based modules inject the Pixel 1 device profile directly into the Google Ph
 4. Reboot the device.
 5. Open Google Photos, tap Profile, and verify that the backup card says: *"This Pixel can back up unlimited photos & videos at no charge."*
 
-> **Note on AI Editing Features:** After spoofing as a Pixel 1 (2016), server-side AI features like Magic Editor, Audio Magic Eraser, and Best Take will be hidden in Google Photos—the app believes it is running on a 2016 phone without modern TPU hardware.
+> **Note on AI Editing Features:** After spoofing as a Pixel 1 (2016), server-side AI features like Magic Editor, Audio Magic Eraser, and Best Take are hidden in Google Photos because the app treats the device as a 2016 phone without modern TPU hardware.
 
 ---
 

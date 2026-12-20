@@ -23,7 +23,7 @@ This document outlines the step-by-step logic required to build the automations 
 **Purpose:** For the Low-Storage Workaround, the Pixel must automatically tap "Free Up Space" after a backup completes so Resilio can resume downloading the next batch. Since Google restricts API access to this function, this setup uses UI automation to simulate physical screen taps.
 
 > [!CAUTION]
-> This UI macro is a legacy convenience, not a file-level backup-verification mechanism. A Google Photos notification is not proof that every item in a batch has completed cloud backup. Configure this automation **only on the Pixel buffer node**, never on a source phone. Keep an independent copy of important media and test the exact behaviour after Google Photos UI updates. Do not treat the dashboard's local SHA-256 result or a webhook acknowledgement as cloud confirmation. If you cannot independently verify the batch, leave automatic Free Up Space disabled and review cleanup manually.
+> This UI macro is a legacy convenience rather than a file-level verification mechanism. A Google Photos notification does not prove that every item in a batch finished uploading. Configure this automation **only on the Pixel buffer node**, and keep it off every source phone. Keep an independent copy of important media and test the exact behaviour after Google Photos UI updates. Do not treat the dashboard's local SHA-256 result or a webhook response as cloud confirmation. If you cannot independently verify the batch, leave automatic Free Up Space disabled and review cleanup manually.
 
 ### Option A: MacroDroid
 * **Trigger:** `Device Events` ➡️ `Notification` ➡️ `Notification Received` ➡️ Select `Google Photos` ➡️ Text contains: `"Backup complete"`
@@ -73,9 +73,9 @@ This document outlines the step-by-step logic required to build the automations 
 ## 4. Primary Phone Battery Optimization: End-of-Day Batch Sync (Samsung Modes & Routines)
 **Purpose:** On your daily driver (especially Samsung Galaxy devices running One UI), leaving Resilio Sync running 24/7 in the background can trigger Android/Device Care system warnings (*"App draining battery in the background"*). Aggressive OEM background task killers also often sleep or throttle P2P services. 
 
-Rather than letting Resilio run continuously and burn battery, this automation triggers sync in a single, high-speed burst at the end of the day—syncing all newly captured photos/videos at once without any daily background drain.
+Instead of leaving Resilio running continuously and draining battery, this automation runs sync in one batch when you plug in at night, moving new photos and videos without daytime background drain.
 
-### Option A: Samsung Modes & Routines (Native — No Third-Party Apps Needed)
+### Option A: Samsung Modes & Routines (Built-in)
 * **If:**
   * `Time period` ➡️ e.g., `11:00 PM – 11:05 PM` (or `Charging status` ➡️ `Charging` + `Wi-Fi network` ➡️ `Connected to Home Wi-Fi`)
 * **Then:**
@@ -94,28 +94,27 @@ Rather than letting Resilio run continuously and burn battery, this automation t
 ---
 
 ## 5. The Pixel Node Biometric Wake-and-Sync Gate (Rear Fingerprint Trigger)
-**Purpose:** A physical, zero-swipe ergonomic routine designed specifically for the **Google Pixel node** to instantly wake the sync engine and guarantee peer handshakes with zero navigation—**requiring zero additional hardware**.
+**Purpose:** A physical shortcut on the **Google Pixel node** to wake the sync engine and trigger peer handshakes using the rear fingerprint sensor.
 
-### Why It's an Emergent "Behavioral Feature":
-While all the scheduled background automations, Wi-Fi watchdogs, and periodic time-to-time sync routines continue running persistently on their own, this workflow acts as a natural, intuitive human-in-the-loop trigger. Whenever you want to immediately kick off or verify a sync without waiting for an automated cycle, you don't need to plug in extra accessories, open companion apps, or navigate settings menus. All you have to do is rest your fingerprint on the sensor.
+Scheduled background automations, Wi-Fi watchdogs, and periodic sync routines keep running on their own. Resting your fingerprint on the sensor wakes Resilio immediately when you want to start or check a sync without opening menus.
 
 ### The Physical Workflow:
 1. **Frontmost App Preparation:** Leave **Resilio Sync** (and Google Photos) open in your recent apps tray on the Pixel, with Resilio Sync active on screen before the display times out or locks.
-2. **Physical Ergonomics & Hardware Form Factor (Zero Extra Hardware):**
-   * **Wall-Mounted Mode (Suspended on Socket):** When the Pixel 2 XL is hanging from a wall outlet using the All-in-One velcro-charger build, you can casually reach down and rest your index finger on the rear fingerprint sensor (*Pixel Imprint*). The phone unlocks instantly straight into Resilio Sync.
-   * **Desk-Stand Mode (Charger Kickstand or Standalone):** When propped upright on a table or nightstand, reach behind the phone to touch the rear fingerprint scanner. The side buttons remain fully accessible—simply tap lightly on the power button (on the right edge) to turn the screen back off once sync begins.
-   * **Any Standalone Location:** Works anywhere the phone is placed—no smart plugs, hubs, or accessories required.
-3. **Immediate Foreground Wake:** Unlocking directly into the open Resilio Sync app pulls the P2P daemon to the active foreground. If syncing was idle, paused, or throttled by Android's background Doze mode, this foreground transition immediately triggers peer discovery and begins ingesting queued photos from your client devices.
-4. **Instant Screen-Off:** Because the side lock/power button is always clearly exposed in both the suspended and stand positions, a light tap immediately turns the screen off while the active transfer continues running uninterrupted in the background.
+2. **Physical Ergonomics (No Extra Hardware):**
+   * **Wall-Mounted Mode (Suspended on Socket):** When the Pixel 2 XL is hanging from a wall outlet using the All-in-One velcro-charger build, reach down and rest your index finger on the rear fingerprint sensor (*Pixel Imprint*). The phone unlocks straight into Resilio Sync.
+   * **Desk-Stand Mode (Charger Kickstand or Standalone):** When propped upright on a table or nightstand, reach behind the phone to touch the rear fingerprint scanner. The side buttons remain accessible, so tap the power button (on the right edge) to turn the screen off once sync begins.
+   * **Standalone placement:** Works anywhere the phone sits, with no smart plugs, hubs, or accessories required.
+3. **Immediate Foreground Wake:** Unlocking directly into the open Resilio Sync app pulls the P2P daemon to the foreground. If syncing was idle, paused, or throttled by Android's Doze mode, this transition triggers peer discovery and begins ingesting queued photos from your client devices.
+4. **Instant Screen-Off:** Because the side lock/power button stays exposed in both the suspended and stand positions, a light tap turns the screen off while the transfer continues in the background.
 
-> 💡 **Why this is powerful:** It layers cleanly on top of all automated background schedules. It turns the Pixel's rear fingerprint sensor into a tactile, physical "sync switch" with zero extra hardware. You never have to swipe through menus, type PINs, or navigate apps—just reach, touch the fingerprint sensor to wake the sync pipeline, and click the power button to lock.
+> 💡 **Note:** This layers on top of the automated background schedules without replacing them. You can wake the sync pipeline with one touch and lock with the power button.
 
 ---
 
-### OEM Background Limitations & Why Batch Syncing Has Zero Downsides
+### OEM Background Limitations & Why Batch Syncing Works Well
 * **The Root Cause:** Samsung's One UI (and similar aggressive battery managers from Xiaomi, OnePlus, and Huawei) heavily penalizes persistent TCP/UDP listening sockets. Even with battery optimization set to "Unrestricted," Android's power manager will eventually flag Resilio Sync.
 * **Manufacturer-Level Limitation:** Until OEMs or Resilio issue a targeted firmware/app update to modernize background socket negotiation, background warnings cannot be entirely eliminated if the app runs 24/7.
-* **The Clean Fix:** The end-of-day batch routine has **zero downsides**. Photos captured during the day remain perfectly safe in local phone storage; then, late at night on home Wi-Fi and charger, the entire daily payload syncs to the Pixel in one rapid burst, which then uploads to Google Photos while you sleep.
+* **Batch fix:** The nightly routine avoids daytime background warnings. Photos captured during the day stay in local phone storage, then sync to the Pixel on home Wi-Fi while charging before uploading to Google Photos overnight.
 
 ---
 

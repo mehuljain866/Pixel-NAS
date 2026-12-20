@@ -20,21 +20,21 @@
 | **114,850 items archived** | Active library of **~1.8–2.2 TB** across multiple devices, dating back to 2007–2008 |
 | **E2E peer-to-peer sync** | Resilio Sync (AES-128/256) moves media over local Wi-Fi or global WAN into a **receive-only** folder |
 | **Two Pixel quality tiers** | **Pixel 1 (2016)** gets unlimited Original Quality. **Pixel 2–5** upload at Storage Saver (16 MP photos, 1080p video) |
-| **Hardened V4 dashboard** | Native Node `fs.statfs` telemetry, optional SHA-256 SQLite ledger, **48 GiB warn / 55 GiB latched stop** |
+| **V4 dashboard** | Uses Node `fs.statfs` telemetry, optional SHA-256 SQLite ledger, **48 GiB warn and 55 GiB stop latch** |
 | **Battery-safe operation** | Smart plug cycles charging between **20% and 80%** on a 5W trickle charger. Unplugged run lasts **45.3+ hours** |
 | **Zero monthly cloud rent** | Avoids **₹1,56,000+ (~$1,800+)** over 10 years compared to a Google One 2 TB plan |
 
-## Safe by design
+## Safety checks
 
-A backup node should never corrupt your primary library or lock up its own storage. Pixel-NAS is built around strict guardrails:
+Pixel-NAS applies these limits so the backup node does not modify source libraries or lock up Android storage:
 
-- **Receive-only ingestion:** the Pixel syncs with a read-only Resilio key, so deletions on the node never propagate back to your main phone.
-- **No automatic deletion:** the V4 dashboard and ledger never delete source media or Pixel-buffer files on their own.
-- **Latched storage guard:** crossing **55 GiB** triggers a stop webhook to MacroDroid (`pause_requested`) and blocks resume until usage drops below **50 GiB** and you acknowledge a manual restart.
-- **Local-first dashboard:** binds to `127.0.0.1` by default; remote LAN binding requires a 24+ character bearer token.
+- **Receive-only ingestion:** the Pixel syncs with a read-only Resilio key, so deletions on the node do not propagate back to your main phone.
+- **No automatic deletion:** the V4 dashboard and ledger do not delete source media or Pixel buffer files.
+- **Latched storage guard:** crossing **55 GiB** sends a stop webhook to MacroDroid (`pause_requested`) and blocks resume until usage drops below **50 GiB** and you confirm a manual restart.
+- **Local-first dashboard:** binds to `127.0.0.1` by default. Remote LAN binding requires a 24+ character bearer token.
 
 > [!IMPORTANT]
-> **The 3-2-1 retention boundary:** treat the Pixel as an *ingestion bridge*, not your only master archive. Keep original files on source devices, PCs, or an offline drive until you verify them in Google Photos on the web.
+> **3-2-1 backup boundary:** treat the Pixel as an ingestion bridge. Keep original files on source devices, PCs, or an offline drive until you verify them in Google Photos on the web.
 
 ## How it works
 
@@ -66,10 +66,10 @@ A backup node should never corrupt your primary library or lock up its own stora
           │  (1. New media captured)
           ▼
           ├─► [ Optional: Geofence / Wi-Fi triggers smart plug ]
-          │  (2. Wi-Fi / Resilio Sync — E2E encrypted P2P, receive-only)
+          │  (2. Wi-Fi / Resilio Sync, E2E encrypted P2P, receive-only)
           ▼
 [ Pixel-NAS Buffer (32 GB / 64 GB / 128 GB) ]
-          │  (3. Google Photos detects media; V4 ledger hashes stable files)
+          │  (3. Google Photos detects media, V4 ledger hashes stable files)
           ▼
 [ Google Photos Cloud (Original* on Pixel 1 / Storage Saver on Pixel 2–5) ]
           │  (4. Verified on Google Photos web)
@@ -105,12 +105,12 @@ Follow the **[full Setup Guide](docs/SETUP.md)** for screenshots, `IgnoreList.tx
 
 | Part | Requirement / recommendation |
 | :--- | :--- |
-| **Pixel node** | **Pixel 1 (2016, 128 GB recommended)** for unlimited Original Quality; Pixel 2–5 work at Storage Saver (16 MP / 1080p) |
+| **Pixel node** | **Pixel 1 (2016, 128 GB recommended)** for unlimited Original Quality. Pixel 2–5 upload at Storage Saver (16 MP / 1080p) |
 | **Power** | 5W (1A) charger + smart plug (20–80% cycle) to reduce battery wear and swelling risk |
 | **Cooling** | Passive backplate / foil heat sink helps prevent thermal throttling during 80 GB+ bulk uploads |
 | **Software** | Android with Developer options, Resilio Sync, Google Photos (auto-updates off), Termux |
-| **Runtime** | Node.js `>= 22.13.0` (`node:sqlite` built-in, no native module compile needed) |
-| **Network** | 5 GHz Wi-Fi (tuned to 30–150 Mbps); optional MacroDroid receiver for the storage stop webhook |
+| **Runtime** | Node.js `>= 22.13.0` (built-in `node:sqlite`) |
+| **Network** | 5 GHz Wi-Fi (tuned to 30–150 Mbps). Optional MacroDroid receiver for the storage stop webhook |
 
 </details>
 
@@ -151,7 +151,7 @@ Subscriptions rent access to old memories. Over 10 years, a 2 TB Google One plan
 
 This setup currently manages **114,850 photos and videos (~1.8–2.2 TB)** across multiple devices over Wi-Fi, with archives reaching back to 2007–2008.
 
-<sub>Volume projection based on a real-world sample of 5,722 items totaling 91.74 GB (~16.03 MB/item, driven by high-res phone media, RAW captures, and long 1080p/DJI video); item count updated December 19, 2026.</sub>
+<sub>Volume projection based on a sample of 5,722 items totaling 91.74 GB (~16.03 MB/item, from phone media, RAW captures, and long 1080p/DJI video). Item count updated December 19, 2026.</sub>
 
 <div align="center">
   <img src="assets/stats_114k.png" width="46%" style="border-radius: 12px; margin: 10px auto;" alt="Google Photos confirmation: 114,850 photos & videos backed up" />
@@ -173,7 +173,7 @@ Tested unplugged for **45.3+ hours** (Pixel 2 XL, Always-On Display kept active 
 | **Unplugged runtime** | **45.3+ hours** | 97% → 12% with Always-On Display on (~2–3 days projected) |
 | **Idle / ambient drain** | **~1.46% / hr** | Routine background sync (~35% per 24 hours) |
 | **Heavy video burst** | **~9.4% / hr** | 6.57 GB (30-min 1080p) synced and ingested continuously |
-| **Thermal range** | **67°F – 79°F (19.4–26.1°C)** | Drops sub-ambient with room AC; steady during ingestion |
+| **Thermal range** | **67°F – 79°F (19.4–26.1°C)** | Drops below room temperature with AC on, stays steady during uploads |
 | **Transfer throughput** | **30–70 Mbps avg (150 Mbps peak)** | 10,000 items / 85 GB in ~42 minutes on tuned Wi-Fi |
 
 <div align="center">
@@ -200,7 +200,7 @@ Tested unplugged for **45.3+ hours** (Pixel 2 XL, Always-On Display kept active 
 ### Explore topics (click to expand)
 
 <details>
-<summary><b>Setup & Configuration Guide</b> — <i>Step-by-step installation, folders, and wireless operation</i></summary>
+<summary><b>Setup & Configuration Guide</b>: <i>installation, folders, and wireless operation</i></summary>
 <br>
 
 - [Pixel Device Prep & OS Settings](docs/SETUP.md#setup-guide): developer options, screen awake rules, and Termux setup.
@@ -217,7 +217,7 @@ Tested unplugged for **45.3+ hours** (Pixel 2 XL, Always-On Display kept active 
 </details>
 
 <details>
-<summary><b>Hardware, Benchmarks & Longevity</b> — <i>Buyer's guide, 150 Mbps Wi-Fi, and 45.3h thermal tests</i></summary>
+<summary><b>Hardware, Benchmarks & Longevity</b>: <i>buyer's guide, 150 Mbps Wi-Fi, and 45.3h thermal tests</i></summary>
 <br>
 
 - [Choosing the Right Pixel (Generations 1 vs 2–5)](docs/HARDWARE_AND_BENCHMARKS.md#-choosing-the-right-pixel-which-generation-to-buy): why OG Pixel 1 stays on Original Quality.
@@ -234,7 +234,7 @@ Tested unplugged for **45.3+ hours** (Pixel 2 XL, Always-On Display kept active 
 </details>
 
 <details>
-<summary><b>Automation, Smart Home Triggers & Daisy Chain</b> — <i>Geofencing, smart plugs, and buffer recycling</i></summary>
+<summary><b>Automation, Smart Home Triggers & Daisy Chain</b>: <i>geofencing, smart plugs, and buffer recycling</i></summary>
 <br>
 
 - [Geofencing Triggers (Samsung Routines / Apple Shortcuts)](docs/AUTOMATION.md#1-geofencing-samsung-routines--apple-shortcuts): syncing on arrival.
@@ -251,7 +251,7 @@ Tested unplugged for **45.3+ hours** (Pixel 2 XL, Always-On Display kept active 
 </details>
 
 <details>
-<summary><b>Philosophy, Story & Evolution</b> — <i>Cloud economics, storage anxiety, and V1–V4 timeline</i></summary>
+<summary><b>Philosophy, Story & Evolution</b>: <i>cloud economics, storage anxiety, and V1–V4 timeline</i></summary>
 <br>
 
 - [Why Not Just Pay for Cloud Storage?](docs/PHILOSOPHY.md#-why-not-just-pay-for-cloud-storage): compounding subscription cost vs owning storage.
@@ -268,7 +268,7 @@ Tested unplugged for **45.3+ hours** (Pixel 2 XL, Always-On Display kept active 
 </details>
 
 <details>
-<summary><b>Architecture, Security & Disaster Recovery</b> — <i>Internals, API auth, and runbooks</i></summary>
+<summary><b>Architecture, Security & Disaster Recovery</b>: <i>internals, API auth, and runbooks</i></summary>
 <br>
 
 - [System Architecture & Telemetry Pipelines](docs/ARCHITECTURE.md): watchdog states, `statfs` measurement, and ledger flow.
@@ -285,7 +285,7 @@ Tested unplugged for **45.3+ hours** (Pixel 2 XL, Always-On Display kept active 
 
 Pixel-NAS sits at the center of a small set of personal tools built around Google Photos:
 
-- **[Pixel-Streamer](https://github.com/mehuljain866/Pixel-Streamer)**: native Android TV and tablet client that streams movies, shows, and photos directly from shared Google Photos album links. No personal Google account needed on shared living-room TVs; parses filenames into series/episodes, fetches posters and metadata from open APIs, and streams original 1080p/720p files via HTTP 206 range requests.
+- **[Pixel-Streamer](https://github.com/mehuljain866/Pixel-Streamer)**: native Android TV and tablet client that streams movies, shows, and photos directly from shared Google Photos album links. Shared living-room TVs need no personal Google sign-in. It parses filenames into series and episodes, fetches posters and metadata from open APIs, and streams original 1080p/720p files via HTTP 206 range requests.
 - **[BitStream](https://github.com/mehuljain866/BitStream)**: packages arbitrary documents, codebases, and ZIP archives losslessly into FFV1 `.avi` video containers so non-media files can travel through Pixel-NAS byte-for-byte.
 - **ESP32 Wireless ADB Controller** *(in progress)*: standalone ESP32-D0WD-V3 board with a 128×64 OLED that pairs over Android 11+ Wireless Debugging to wake, sleep, and run timed sync cycles without touching the phone.
 
@@ -300,9 +300,7 @@ Pixel-NAS sits at the center of a small set of personal tools built around Googl
 ## License, author & disclaimer
 
 **Author:** Mehul Jain ([@mehuljain866](https://github.com/mehuljain866))  
-**License:** MIT (code) · Creative Commons BY-NC 4.0 (documentation) — see [LICENSE](LICENSE) and [CHANGELOG.md](CHANGELOG.md).
+**License:** MIT (code), Creative Commons BY-NC 4.0 (documentation). See [LICENSE](LICENSE) and [CHANGELOG.md](CHANGELOG.md).
 
 > [!CAUTION]
-> This is an independent open-source research and documentation project. It is not affiliated with, endorsed by, or associated with Google LLC, Alphabet Inc., or Resilio Inc. All product names, logos, and brands belong to their respective owners. The author assumes no liability for data loss, account actions, or hardware damage resulting from using these workflows.
-
-<p align="center"><sub>Built out of necessity — keep your memories off the subscription meter.</sub></p>
+> Independent open-source project. Not affiliated with Google LLC, Alphabet Inc., or Resilio Inc. Product names, logos, and brands belong to their respective owners. The author assumes no liability for data loss, account actions, or hardware damage resulting from using these workflows.

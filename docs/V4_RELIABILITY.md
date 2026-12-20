@@ -5,14 +5,14 @@ This change set hardens the dashboard and introduces a conservative, optional in
 ## What changed
 
 - Battery telemetry now handles a legitimate 0% value correctly and reports unavailable readings explicitly.
-- Storage telemetry uses Node's filesystem `statfs` API rather than parsing locale- and Android-version-dependent `df` output.
+- Storage telemetry uses Node's filesystem `statfs` API instead of parsing locale-dependent `df` output.
 - The storage watchdog validates readings, reports webhook failures, retries with a cooldown, persists its pause latch, and requires manual restart acknowledgement.
 - The previous stop-webhook URL and GET method are preserved by default.
-- The dashboard binds to loopback by default; non-loopback binding requires a bearer token.
+- The dashboard binds to loopback by default. Non-loopback binding requires a bearer token.
 - The API has cache-control headers, bounded JSON bodies, allowlisted CORS origins and authenticated routes when remote access is enabled.
 - Express 5 SPA fallback uses a named wildcard route.
 - The optional SQLite ledger waits for stable files, calculates SHA-256, records changes/missing files and keeps event history.
-- Manual cloud attestation is distinguished from automated evidence; cleanup candidates are review-only and no deletion function exists.
+- Manual cloud attestation is distinguished from automated evidence. Cleanup candidates are review-only and no deletion function exists.
 - Installer is non-destructive, uses `npm ci`, runs checks and builds the dashboard.
 - Added tests, CI and architecture / security / recovery documentation.
 
