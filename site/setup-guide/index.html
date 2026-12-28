@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel-NAS Setup Guide: Automated Google Photos Node</title>
+  <meta name="description" content="Set up Pixel-NAS by Mehul Jain in 15 minutes: Termux, receive-only Resilio Sync, V4 55 GiB storage watchdog, and Google Photos upload check.">
+  <meta name="author" content="Mehul Jain">
+  <link rel="canonical" href="https://mehuljain866.github.io/Pixel-NAS/setup-guide/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="article:author" content="Mehul Jain">
+  <meta property="og:url" content="https://mehuljain866.github.io/Pixel-NAS/setup-guide/">
+  <meta property="og:title" content="Pixel-NAS Setup Guide">
+  <meta property="og:description" content="Turn an old Pixel 1 or Pixel 2–5 into an automated Google Photos backup node in about 15 minutes.">
+  <meta property="og:image" content="https://mehuljain866.github.io/Pixel-NAS/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Set up Pixel-NAS in 15 minutes.",
+        "author": { "@type": "Person", "name": "Mehul Jain", "url": "https://github.com/mehuljain866" },
+        "publisher": { "@type": "Person", "name": "Mehul Jain", "url": "https://github.com/mehuljain866" },
+        "dateModified": "2026-12-29",
+        "mainEntityOfPage": "https://mehuljain866.github.io/Pixel-NAS/setup-guide/",
+        "image": "https://mehuljain866.github.io/Pixel-NAS/assets/og-card.png"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Pixel-NAS", "item": "https://mehuljain866.github.io/Pixel-NAS/" },
+          { "@type": "ListItem", "position": 2, "name": "Setup Guide", "item": "https://mehuljain866.github.io/Pixel-NAS/setup-guide/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../">Pixel-NAS</a>
+      <nav class="nav-links" aria-label="Guides">
+        <a href="../">Home</a>
+        <a href="../google-photos-storage-full/">Storage Full</a>
+        <a href="../unlimited-google-photos-pixel/">Pixel Tiers</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light and dark theme"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+        <a class="btn btn-star btn-sm" href="https://github.com/mehuljain866/Pixel-NAS" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.62 5.96 20.8l1.15-6.73-4.89-4.77 6.76-.98L12 2.2z"/></svg>
+          Star
+          <span class="star-count" data-star-count hidden></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="guide-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="../">Pixel-NAS</a> / Setup Guide</div>
+        <h1>Set up Pixel-NAS in 15 minutes.</h1>
+        <p>Quick start overview for the Pixel node, receive-only Resilio Sync, and the Termux V4 operations dashboard. Full screenshots and <code>IgnoreList.txt</code> templates live in the repository docs.</p>
+        <div class="guide-byline">By <a href="https://github.com/mehuljain866" target="_blank" rel="noopener">Mehul Jain</a> (@mehuljain866)</div>
+      </div>
+    </section>
+
+    <section class="guide-body">
+      <div class="container">
+        <article class="prose">
+          <h2>1. Prepare the Pixel node</h2>
+          <ul>
+            <li>Use a dedicated Google backup account on a Pixel 1 (Original Quality) or Pixel 2 through Pixel 5 (Storage Saver).</li>
+            <li>Disable Google Play Store auto-updates so Google Photos stays on a tested build (<strong>v7.5 / 8.0 from January 2026</strong>).</li>
+            <li>Install Termux, run <code>termux-setup-storage</code>, and install Node.js 22.13.0 or newer.</li>
+            <li>Turn backup <strong>OFF</strong> on your primary daily phone so uploads always come from the Pixel.</li>
+          </ul>
+
+          <h2>2. Pair receive-only Resilio Sync</h2>
+          <p>Share your main phone's camera roll (<code>DCIM</code>, plus <code>Pictures</code> and <code>Movies</code> if desired) to the Pixel using a <strong>Receive-Only</strong> key. That keeps cleanups on the Pixel from propagating deletions back to source devices. For <code>Download/</code> Quick Share drops, use <a href="https://github.com/mehuljain866/Pixel-NAS/blob/main/config/IgnoreList.txt">config/IgnoreList.txt</a>.</p>
+
+          <h2>3. Launch the V4 dashboard and 55 GiB guard</h2>
+          <pre>cd ~/
+git clone https://github.com/mehuljain866/Pixel-NAS.git
+cd Pixel-NAS/dashboard
+bash install.sh
+npm start</pre>
+          <p>The dashboard binds to <code>127.0.0.1</code> by default, reads battery and storage with Node <code>fs.statfs</code>, warns at 48 GiB, and sends a latched MacroDroid stop webhook at 55 GiB. It never auto-deletes media files.</p>
+
+          <h2>4. Protect the battery and verify uploads</h2>
+          <ul>
+            <li>Connect a 5W (1A) charger through a smart plug cycling between 20% and 80%.</li>
+            <li>Open a newly synced photo on the Pixel or web and confirm it shows <em>"This item doesn't take up space in your Google Account storage"</em>.</li>
+            <li>Keep an independent offline backup for 3-2-1 safety.</li>
+          </ul>
+
+          <p>For screenshots, headless ADB/scrcpy setup, and MacroDroid recipes, open <a href="https://github.com/mehuljain866/Pixel-NAS/blob/main/docs/SETUP.md">docs/SETUP.md</a> and <a href="https://github.com/mehuljain866/Pixel-NAS/blob/main/AUTOMATION_MACROS.md">AUTOMATION_MACROS.md</a>.</p>
+
+          <div class="guide-links">
+            <a class="card" href="../google-photos-storage-full/"><h3>Storage full guide</h3><p>Cloud grace periods and safe exit steps.</p></a>
+            <a class="card" href="../unlimited-google-photos-pixel/"><h3>Pixel tier guide</h3><p>Pixel 1 vs Pixel 2–5 and endurance metrics.</p></a>
+            <a class="card" href="../#watchdog"><h3>Watchdog simulator</h3><p>Test the 48/55/50 GiB latch interactively.</p></a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div>Pixel-NAS by <strong>Mehul Jain</strong> (<a href="https://github.com/mehuljain866" style="color:var(--cobalt-txt)">@mehuljain866</a>)</div>
+      <div class="foot-links"><a href="../">Home</a><a href="../google-photos-storage-full/">Storage Full</a><a href="../unlimited-google-photos-pixel/">Pixel Tiers</a><a href="../llms.txt">llms.txt</a><a href="https://github.com/mehuljain866/Pixel-NAS">GitHub</a></div>
+    </div>
+  </footer>
+  <script>
+    const r = document.documentElement;
+    r.setAttribute("data-theme", localStorage.getItem("pnas_site_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    document.getElementById("themeBtn").onclick = () => { const n = r.getAttribute("data-theme") === "dark" ? "light" : "dark"; r.setAttribute("data-theme", n); localStorage.setItem("pnas_site_theme", n); };
+    fetch("https://api.github.com/repos/mehuljain866/Pixel-NAS").then(x => x.ok ? x.json() : null).then(d => { if (d && typeof d.stargazers_count === "number") document.querySelectorAll("[data-star-count]").forEach(el => { el.textContent = d.stargazers_count.toLocaleString("en-US"); el.hidden = false; }); }).catch(() => {});
+  </script>
+</body>
+</html>

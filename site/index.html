@@ -3,10 +3,146 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pixel-NAS: cloud backup from a salvaged Google Pixel</title>
-  <meta name="description" content="Turn a legacy Google Pixel into an always-on encrypted backup node using Resilio Sync and a Termux V4 dashboard. 115,138 photos and videos archived.">
-  <meta property="og:title" content="Pixel-NAS: cloud backup from a salvaged Pixel">
-  <meta property="og:description" content="Salvaged Google Pixel, Resilio Sync, and Termux V4 storage watchdog. About 1.8 to 2.2 TB active archive with no monthly cloud fee.">
+  <title>Pixel-NAS by Mehul Jain: Unlimited Google Photos Backup</title>
+  <meta name="description" content="Google Photos storage full? Pixel-NAS by Mehul Jain turns an old Google Pixel into an automated backup node with no monthly Google One fee. 115,138 items archived.">
+  <meta name="author" content="Mehul Jain">
+  <meta name="keywords" content="Google Photos storage full, Google storage ran out, unlimited Google Photos storage, infinite Google Photos storage, Pixel 1 unlimited backup, Google One alternative, Pixel-NAS, Mehul Jain, mehuljain866, Resilio Sync">
+  <link rel="canonical" href="https://mehuljain866.github.io/Pixel-NAS/">
+  <link rel="alternate" type="text/plain" title="LLMs summary" href="https://mehuljain866.github.io/Pixel-NAS/llms.txt">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mehuljain866.github.io/Pixel-NAS/">
+  <meta property="og:site_name" content="Pixel-NAS by Mehul Jain">
+  <meta property="og:title" content="Pixel-NAS by Mehul Jain: Unlimited Google Photos Backup">
+  <meta property="og:description" content="Stop paying monthly for Google One. Turn a salvaged Pixel into an automated Google Photos backup node with a 55 GiB storage guard and real battery telemetry.">
+  <meta property="og:image" content="https://mehuljain866.github.io/Pixel-NAS/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pixel-NAS by Mehul Jain: Unlimited Google Photos Backup">
+  <meta name="twitter:description" content="Open-source backup node by Mehul Jain (@mehuljain866). Turn an old Pixel into automated Google Photos storage with no monthly fee.">
+  <meta name="twitter:image" content="https://mehuljain866.github.io/Pixel-NAS/assets/og-card.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://mehuljain866.github.io/Pixel-NAS/#mehul-jain",
+        "name": "Mehul Jain",
+        "alternateName": "mehuljain866",
+        "url": "https://github.com/mehuljain866",
+        "sameAs": [
+          "https://github.com/mehuljain866",
+          "https://github.com/mehuljain866/Pixel-NAS",
+          "https://github.com/mehuljain866/Pixel-Streamer",
+          "https://github.com/mehuljain866/BitStream",
+          "https://mehuljain866.github.io/Pixel-NAS/"
+        ],
+        "knowsAbout": [
+          "Google Photos backup automation",
+          "Resilio Sync",
+          "Termux",
+          "Node.js",
+          "Android automation",
+          "Self-hosted backup systems"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://mehuljain866.github.io/Pixel-NAS/#website",
+        "name": "Pixel-NAS by Mehul Jain",
+        "url": "https://mehuljain866.github.io/Pixel-NAS/",
+        "author": {
+          "@id": "https://mehuljain866.github.io/Pixel-NAS/#mehul-jain"
+        },
+        "description": "Open-source documentation and Termux V4 dashboard created by Mehul Jain to turn an old Google Pixel into an automated Google Photos backup node."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Pixel-NAS",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Android, Termux, Node.js",
+        "url": "https://mehuljain866.github.io/Pixel-NAS/",
+        "codeRepository": "https://github.com/mehuljain866/Pixel-NAS",
+        "license": "https://github.com/mehuljain866/Pixel-NAS/blob/main/LICENSE",
+        "dateModified": "2026-12-29",
+        "description": "Open-source documentation and Termux V4 operations dashboard created by Mehul Jain (@mehuljain866) that turns a salvaged Google Pixel into an automated backup node for Google Photos with no monthly subscription.",
+        "author": {
+          "@id": "https://mehuljain866.github.io/Pixel-NAS/#mehul-jain"
+        },
+        "creator": {
+          "@id": "https://mehuljain866.github.io/Pixel-NAS/#mehul-jain"
+        },
+        "featureList": [
+          "Receive-only Resilio Sync over encrypted Wi-Fi",
+          "Termux V4 Node.js dashboard with SQLite SHA-256 ingestion ledger",
+          "Latched 48 GiB warning and 55 GiB MacroDroid stop webhook",
+          "Battery safety cycling guide for 24/7 operation",
+          "115,138 photos and videos archived on real hardware"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "My Google Photos storage is full. Can I back up photos for free without Google One?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Older Google Pixel hardware still keeps legacy unlimited Google Photos upload tiers. Pixel-NAS pairs a salvaged Pixel with receive-only Resilio Sync over Wi-Fi and a Termux V4 storage guard so your daily phone, tablet, or PC backs up automatically with no monthly Google One fee. Always keep a local copy for 3-2-1 safety."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Pixel phones still get unlimited Google Photos storage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The original Google Pixel 1 (2016) still receives unlimited uploads at Original Quality. Pixel 2 through Pixel 5 (including 3a, 4, 4a, and 5) receive unlimited uploads at Storage Saver quality (16 MP photos and 1080p video). Pixel 5a and newer models get no unlimited backup tier."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I stop paying for Google One?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If you drop back over the 15 GB free quota, Gmail stops sending and receiving mail and Drive and Photos stop uploading new files. Under Google policy, content across Gmail, Drive, and Photos can be deleted after 2 years over quota. Export a local copy with Google Takeout before canceling."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it safe to leave an old Pixel plugged in 24/7 as a backup node?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Do not pin an aging Pixel battery at 100% on a fast charger. Use a 5W trickle charger routed through a smart plug cycling between 20% and 80% (or a resistive USB hub that stabilizes around 45 to 50%), keep it ventilated, and check for battery swelling weekly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I stop the Pixel storage buffer from filling up and crashing Android?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Filling Android internal storage down to near 0 KB crashes SQLite and MTP daemons and forces a factory reset. The Pixel-NAS V4 dashboard reads disk usage via Node fs.statfs, warns at 48 GiB, and sends a latched stop webhook to MacroDroid at 55 GiB until usage drops below 50 GiB and you confirm a manual restart."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who created Pixel-NAS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pixel-NAS was created and is maintained by Mehul Jain (@mehuljain866) as an open-source backup workflow and Termux V4 operations dashboard. Related projects by Mehul Jain include Pixel-Streamer for Android TV playback and BitStream for lossless file-to-video encoding."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -38,8 +174,12 @@
         <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
         </button>
-        <a class="btn btn-sm" href="https://github.com/mehuljain866/Pixel-NAS/blob/main/docs/SETUP.md">Setup Guide</a>
-        <a class="btn btn-primary btn-sm" href="https://github.com/mehuljain866/Pixel-NAS">GitHub</a>
+        <a class="btn btn-sm" href="setup-guide/">Setup Guide</a>
+        <a class="btn btn-star btn-sm" href="https://github.com/mehuljain866/Pixel-NAS" target="_blank" rel="noopener" aria-label="Star Pixel-NAS on GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.62 5.96 20.8l1.15-6.73-4.89-4.77 6.76-.98L12 2.2z"/></svg>
+          Star
+          <span class="star-count" data-star-count hidden></span>
+        </a>
       </div>
     </div>
   </header>
@@ -54,8 +194,14 @@
           <p class="hero-lead">Pixel-NAS turns a salvaged Google Pixel into an always-on backup node. Phones and PCs sync over encrypted Wi-Fi via Resilio Sync, the Pixel uploads to Google Photos, and a Termux V4 watchdog protects internal storage.</p>
           <div class="hero-ctas">
             <a class="btn btn-primary" href="#get-started">Start the setup guide →</a>
+            <a class="btn btn-star" href="https://github.com/mehuljain866/Pixel-NAS" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.62 5.96 20.8l1.15-6.73-4.89-4.77 6.76-.98L12 2.2z"/></svg>
+              Star on GitHub
+              <span class="star-count" data-star-count hidden></span>
+            </a>
             <a class="btn" href="#pipeline">Explore the pipeline</a>
           </div>
+          <div class="hero-byline">Created and maintained by <a href="https://github.com/mehuljain866" target="_blank" rel="noopener">Mehul Jain</a> (@mehuljain866)</div>
           <div class="hero-meta">
             <span><b>Pixel 1:</b> Original Quality</span>
             <span><b>Pixel 2–5:</b> Storage Saver</span>
@@ -325,6 +471,65 @@
       </div>
     </section>
 
+    <!-- Guides & FAQ -->
+    <section class="section alt" id="guides">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Guides</div>
+          <h2>Answers for full Google Photos storage</h2>
+          <p>Read the focused guide for your situation before building or canceling a cloud plan.</p>
+        </div>
+        <div class="guide-links" style="margin-top:0; margin-bottom:44px;">
+          <a class="card" href="google-photos-storage-full/">
+            <h3>Google Photos storage full?</h3>
+            <p>What breaks at 15 GB, provider deletion clocks, Google Takeout steps, and free alternatives.</p>
+            <span class="pill amber"><i></i>Read guide</span>
+          </a>
+          <a class="card" href="unlimited-google-photos-pixel/">
+            <h3>Which Pixels get unlimited backup?</h3>
+            <p>Pixel 1 Original Quality vs Pixel 2–5 Storage Saver, battery safety, and 115,138-item proof.</p>
+            <span class="pill green"><i></i>Read guide</span>
+          </a>
+          <a class="card" href="setup-guide/">
+            <h3>Pixel-NAS setup guide</h3>
+            <p>Prepare Termux, pair receive-only Resilio Sync, launch the V4 dashboard, and verify uploads.</p>
+            <span class="pill blue"><i></i>Read guide</span>
+          </a>
+        </div>
+
+        <div class="sec-head" id="faq">
+          <div class="sec-kicker">FAQ</div>
+          <h2>Common questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>My Google Photos storage is full. Can I back up photos for free without Google One?</summary>
+            <p>Yes, if you own or buy a legacy Google Pixel. Pixel-NAS pairs a salvaged Pixel with receive-only Resilio Sync over Wi-Fi and a Termux V4 storage watchdog so daily phones, tablets, and PCs upload automatically with no monthly Google One fee. Read the <a href="google-photos-storage-full/">full storage guide</a> for the 3-2-1 safety boundary.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which Pixel phones still get unlimited Google Photos storage?</summary>
+            <p>The original Pixel 1 (2016) still receives unlimited Original Quality uploads. Pixel 2 through Pixel 5 (including 3a, 4, 4a, and 5) receive unlimited Storage Saver uploads (16 MP photos and 1080p video). Pixel 5a and newer receive no unlimited tier. See the <a href="unlimited-google-photos-pixel/">model comparison guide</a>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What happens if I stop paying for Google One?</summary>
+            <p>Going back over the 15 GB free quota blocks Gmail send and receive along with new Drive and Photos uploads. Under Google policy, content can be deleted after 2 years over quota. Run Google Takeout onto an external drive before canceling any paid plan.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is it safe to leave an old Pixel plugged in 24/7?</summary>
+            <p>Avoid leaving an aging battery pinned at 100% on a fast charger. Use a 5W trickle charger on a smart plug cycling between 20% and 80%, keep the phone ventilated, and inspect the screen corners and back panel for swelling once a week.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why does the V4 dashboard stop syncing at 55 GiB?</summary>
+            <p>Filling internal Android storage down to near 0 KB crashes SQLite and MTP daemons and forces a factory reset. The V4 watchdog reads space via Node <code>fs.statfs</code>, warns at 48 GiB, and sends a latched stop webhook at 55 GiB until usage drops below 50 GiB and you confirm a manual restart.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Who created Pixel-NAS?</summary>
+            <p>Pixel-NAS was created and is maintained by <a href="https://github.com/mehuljain866" target="_blank" rel="noopener">Mehul Jain</a> (@mehuljain866) as an open-source backup workflow and Termux V4 operations dashboard. Related projects by Mehul Jain include <a href="https://github.com/mehuljain866/Pixel-Streamer">Pixel-Streamer</a> for Android TV playback and <a href="https://github.com/mehuljain866/BitStream">BitStream</a> for lossless file-to-video encoding.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- Companion Ecosystem -->
     <section class="section">
       <div class="container">
@@ -360,7 +565,11 @@
           <p>Prep Termux, pair a Receive-Only Resilio folder, launch the V4 dashboard, and plug into a 5W smart-plug charger. Full step-by-step screenshots are in the setup guide.</p>
           <div class="hero-ctas">
             <a class="btn btn-primary" href="https://github.com/mehuljain866/Pixel-NAS/blob/main/docs/SETUP.md">Open Setup Guide →</a>
-            <a class="btn" style="background:transparent; color:#fff; border-color:rgba(255,255,255,0.28);" href="https://github.com/mehuljain866/Pixel-NAS">View on GitHub</a>
+            <a class="btn btn-star btn-star-dark" href="https://github.com/mehuljain866/Pixel-NAS" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.62 5.96 20.8l1.15-6.73-4.89-4.77 6.76-.98L12 2.2z"/></svg>
+              Star on GitHub
+              <span class="star-count" data-star-count hidden></span>
+            </a>
           </div>
         </div>
         <div class="code-box">
@@ -379,11 +588,12 @@ npm start</pre>
     <div class="container foot-inner">
       <div>Built by <strong>Mehul Jain</strong> (<a href="https://github.com/mehuljain866" style="color:var(--cobalt-txt)">@mehuljain866</a>), MIT (code) and CC BY-NC 4.0 (docs)</div>
       <div class="foot-links">
-        <a href="https://github.com/mehuljain866/Pixel-NAS/blob/main/docs/SETUP.md">Setup</a>
+        <a href="google-photos-storage-full/">Storage Full Guide</a>
+        <a href="unlimited-google-photos-pixel/">Pixel Tiers</a>
+        <a href="setup-guide/">Setup Guide</a>
         <a href="https://github.com/mehuljain866/Pixel-NAS/blob/main/docs/ARCHITECTURE.md">Architecture</a>
-        <a href="https://github.com/mehuljain866/Pixel-NAS/blob/main/docs/HARDWARE_AND_BENCHMARKS.md">Benchmarks</a>
         <a href="https://github.com/mehuljain866/Pixel-NAS/blob/main/docs/SECURITY.md">Security</a>
-        <a href="https://github.com/mehuljain866/Pixel-NAS/blob/main/docs/RECOVERY.md">Recovery</a>
+        <a href="llms.txt">llms.txt</a>
         <a href="https://github.com/mehuljain866/Pixel-NAS">GitHub</a>
       </div>
     </div>

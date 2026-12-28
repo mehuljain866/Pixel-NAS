@@ -11,6 +11,23 @@
     localStorage.setItem("pnas_site_theme", next);
   });
 
+  // ---- Live GitHub Star Count (non-blocking) ----
+  const starBadges = document.querySelectorAll("[data-star-count]");
+  if (starBadges.length) {
+    fetch("https://api.github.com/repos/mehuljain866/Pixel-NAS")
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => {
+        if (d && typeof d.stargazers_count === "number") {
+          const txt = d.stargazers_count.toLocaleString("en-US");
+          starBadges.forEach(el => {
+            el.textContent = txt;
+            el.hidden = false;
+          });
+        }
+      })
+      .catch(() => {});
+  }
+
   // ---- Interactive 6-Stage Pipeline ----
   const STAGES = [
     {
