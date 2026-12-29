@@ -299,7 +299,7 @@ Pixel-NAS sits at the center of a small set of personal tools built around Googl
 
 ## License, author & disclaimer
 
-**Author:** Mehul Jain ([GitHub](https://github.com/mehuljain866), [Portfolio](https://antojoweb.my.canva.site/mehul-jain), [X](https://x.com/MehulJain1024), [Instagram](https://www.instagram.com/mehulcaptures866))  
+**Author:** Mehul Jain ([GitHub](https://github.com/mehuljain866), [LinkedIn](https://www.linkedin.com/in/mehul-jain-9ba9a1361/), [Portfolio](https://antojoweb.my.canva.site/mehul-jain), [X](https://x.com/MehulJain1024), [Instagram](https://www.instagram.com/mehulcaptures866))  
 **Website:** [mehuljain866.github.io/Pixel-NAS](https://mehuljain866.github.io/Pixel-NAS/)  
 **License:** MIT (code), Creative Commons BY-NC 4.0 (documentation). See [LICENSE](LICENSE) and [CHANGELOG.md](CHANGELOG.md).
 
