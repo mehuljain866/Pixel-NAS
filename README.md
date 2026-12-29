@@ -11,7 +11,7 @@
   <a href="https://mehuljain866.github.io/Pixel-NAS/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/btn-website-dark.svg"><img src="assets/readme/btn-website-light.svg" width="32%" alt="Website"></picture></a>
 </p>
 
-<p align="center"><sub>An always-on backup node built from a legacy Google Pixel, Resilio Sync, and a hardened Termux dashboard. Free and open source.</sub></p>
+<p align="center"><sub>An always-on, <strong>no-root</strong> backup bridge built on stock Android (Pixel 1–5), Resilio Sync, and a hardened Termux dashboard. No custom kernel, bootloader unlock, or Magisk required.</sub></p>
 
 ## The details
 
@@ -299,8 +299,9 @@ Pixel-NAS sits at the center of a small set of personal tools built around Googl
 
 ## License, author & disclaimer
 
-**Author:** Mehul Jain ([@mehuljain866](https://github.com/mehuljain866))  
+**Author:** Mehul Jain ([GitHub](https://github.com/mehuljain866), [Portfolio](https://antojoweb.my.canva.site/mehul-jain), [X](https://x.com/MehulJain1024), [Instagram](https://www.instagram.com/mehulcaptures866))  
+**Website:** [mehuljain866.github.io/Pixel-NAS](https://mehuljain866.github.io/Pixel-NAS/)  
 **License:** MIT (code), Creative Commons BY-NC 4.0 (documentation). See [LICENSE](LICENSE) and [CHANGELOG.md](CHANGELOG.md).
 
 > [!CAUTION]
-> Independent open-source project. Not affiliated with Google LLC, Alphabet Inc., or Resilio Inc. Product names, logos, and brands belong to their respective owners. The author assumes no liability for data loss, account actions, or hardware damage resulting from using these workflows.
+> Independent, **no-root** open-source workflow (no custom kernel, bootloader unlock, or Magisk). Not affiliated with Google LLC, Alphabet Inc., Resilio Inc., the commercial `pixelnas.com` portable NAS hardware product, or unrelated Pixel 1 custom-kernel (NFS/SMB) repositories sharing a similar name. Product names, logos, and brands belong to their respective owners. The author assumes no liability for data loss, account actions, or hardware damage resulting from using these workflows.

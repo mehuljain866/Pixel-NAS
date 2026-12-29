@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Old Pixel as a Photo Server: Lychee vs Google Photos Bridge</title>
+  <meta name="description" content="Turn an old Google Pixel into a photo server without root or custom kernels. Compare local Lychee or Immich hosting against a guarded Google Photos backup bridge.">
+  <meta name="author" content="Mehul Jain">
+  <link rel="canonical" href="https://mehuljain866.github.io/Pixel-NAS/old-pixel-photo-server/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="article:author" content="Mehul Jain">
+  <meta property="og:url" content="https://mehuljain866.github.io/Pixel-NAS/old-pixel-photo-server/">
+  <meta property="og:title" content="Old Pixel as a Photo Server: Lychee vs Google Photos Bridge">
+  <meta property="og:description" content="Compare self-hosting Lychee on an old Pixel with using stock Pixel 1 to 5 hardware as a no-root Google Photos upload bridge.">
+  <meta property="og:image" content="https://mehuljain866.github.io/Pixel-NAS/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Turning an old Google Pixel into a photo server: local Lychee vs a no-root Google Photos bridge",
+        "author": {
+          "@type": "Person",
+          "name": "Mehul Jain",
+          "url": "https://github.com/mehuljain866",
+          "sameAs": [
+            "https://github.com/mehuljain866",
+            "https://antojoweb.my.canva.site/mehul-jain",
+            "https://x.com/MehulJain1024",
+            "https://www.instagram.com/mehulcaptures866"
+          ]
+        },
+        "publisher": { "@type": "Person", "name": "Mehul Jain", "url": "https://github.com/mehuljain866" },
+        "dateModified": "2026-12-29",
+        "mainEntityOfPage": "https://mehuljain866.github.io/Pixel-NAS/old-pixel-photo-server/",
+        "image": "https://mehuljain866.github.io/Pixel-NAS/assets/og-card.png"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Pixel-NAS", "item": "https://mehuljain866.github.io/Pixel-NAS/" },
+          { "@type": "ListItem", "position": 2, "name": "Old Pixel as a Photo Server", "item": "https://mehuljain866.github.io/Pixel-NAS/old-pixel-photo-server/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../">Pixel-NAS</a>
+      <nav class="nav-links" aria-label="Guides">
+        <a href="../">Home</a>
+        <a href="../google-photos-storage-full/">Storage Full</a>
+        <a href="../unlimited-google-photos-pixel/">Pixel Tiers</a>
+        <a href="../setup-guide/">Setup Guide</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light and dark theme"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+        <a class="btn btn-star btn-sm" href="https://github.com/mehuljain866/Pixel-NAS" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3.02 6.12 6.76.98-4.89 4.77 1.15 6.73L12 17.62 5.96 20.8l1.15-6.73-4.89-4.77 6.76-.98L12 2.2z"/></svg>
+          Star
+          <span class="star-count" data-star-count hidden></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="guide-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="../">Pixel-NAS</a> / Old Pixel as a Photo Server</div>
+        <h1>Turning an old Google Pixel into a photo server without running out of space.</h1>
+        <p>Using a drawer Pixel as a tiny Termux server is a popular weekend project. Before you store a multi-year library directly on 64 GB or 128 GB of flash, compare the two architectures and the failure modes that break naive setups.</p>
+        <div class="guide-byline">By <a href="https://github.com/mehuljain866" target="_blank" rel="noopener">Mehul Jain</a> (@mehuljain866)</div>
+      </div>
+    </section>
+
+    <section class="guide-body">
+      <div class="container">
+        <article class="prose">
+          <h2>Two ways to use an old Pixel for photos</h2>
+          <p>Most tutorials treat an old Android phone like a miniature Raspberry Pi: install Termux, host a gallery app such as <strong>Lychee</strong>, and keep your files inside the phone. That works nicely for a curated album or local experiments, especially because the phone's battery acts as a built-in UPS.</p>
+          <p>The catch shows up once your library passes the phone's internal flash size. A 64 GB or 128 GB Pixel cannot hold a 500 GB or 2 TB multi-device archive locally without external USB storage and manual power wiring. Using a legacy Pixel (Pixel 1 through Pixel 5) as a <strong>guarded upload bridge</strong> flips the role: the phone acts as a temporary staging buffer rather than the permanent disk.</p>
+
+          <table>
+            <thead><tr><th>Factor</th><th>Local server (Termux + Lychee)</th><th>Upload bridge (Pixel-NAS)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Where photos live</strong></td><td>On the Pixel's internal flash or attached USB drive</td><td>Staged temporarily on Pixel, uploaded to Google Photos</td></tr>
+              <tr><td><strong>Storage ceiling</strong></td><td>Capped at phone flash (often 64 to 128 GB)</td><td>1.8 to 2.2 TB active archive verified (115,138 items)</td></tr>
+              <tr><td><strong>Root or custom kernel</strong></td><td>Usually not required</td><td><strong>Not required</strong> (stock Android, no bootloader unlock)</td></tr>
+              <tr><td><strong>Remote access</strong></td><td>Needs VPN / Tailscale / reverse proxy</td><td>Built into Google Photos mobile &amp; web apps</td></tr>
+              <tr><td><strong>Upload quality</strong></td><td>Original files stored locally</td><td>Pixel 1: Original Quality. Pixel 2 to 5: Storage Saver</td></tr>
+              <tr><td><strong>Data privacy</strong></td><td>100% local, zero cloud vendor</td><td>Stored on Google Photos (keep offline 3-2-1 master copy)</td></tr>
+              <tr><td><strong>Main risk</strong></td><td>Phone flash dies or fills up</td><td>Relies on Google's legacy Pixel tier &amp; requires 3-2-1 backup</td></tr>
+            </tbody>
+          </table>
+
+          <h2>The two ways an unattended Pixel server actually breaks</h2>
+          <p>Whether you run Lychee locally or bridge to Google Photos, leaving an old Pixel running 24/7 hits the same two hardware limits:</p>
+          <ol>
+            <li><strong>Internal storage saturation crashes Android.</strong> If a sync app fills internal storage down to near 0 KB free, Android's SQLite and MTP daemons fail, leaving the phone stuck until a factory reset. That happened four times down to 23 KB free before adding a hard software guard.</li>
+            <li><strong>24/7 fast charging swells aging batteries.</strong> Keeping a 7 to 10 year old lithium-ion cell pinned at 100% on a high-wattage charger accelerates degradation and swelling. A 5W (1A) trickle charger behind a smart plug cycling between 20% and 80% reduces heat and stress.</li>
+          </ol>
+
+          <h2>How Pixel-NAS solves this without root or custom kernels</h2>
+          <p><strong>Pixel-NAS by Mehul Jain</strong> is a <strong>no-root, stock Android</strong> documentation and Termux V4 operations dashboard built specifically for the upload-bridge model. It does not flash a custom Linux kernel, does not unlock the bootloader, and does not use Magisk spoofing.</p>
+          <ul>
+            <li><strong>Receive-only Wi-Fi ingestion:</strong> Resilio Sync pulls new photos from daily phones, tablets, and PCs over encrypted local Wi-Fi (or WAN relays) using a Receive-Only key. Cleanups on the Pixel never delete files from source devices.</li>
+            <li><strong>Hard 48 / 55 / 50 GiB storage latch:</strong> The Termux V4 Node.js dashboard checks disk space via native <code>fs.statfs</code>, warns at 48 GiB, and sends a latched stop webhook to MacroDroid at 55 GiB until usage drops below 50 GiB and you manually confirm resume. It never auto-deletes media files.</li>
+            <li><strong>Real endurance numbers:</strong> In a 45.3-hour unplugged Pixel 2 XL test (97% to 12%), ambient LAN drain averaged ~1.46%/hr and battery temperature stayed between 67 and 79 F (19.4 to 26.1 C).</li>
+          </ul>
+
+          <p>Note on project disambiguation: this repository is distinct from the commercial <strong>pixelnas.com</strong> portable NAS hardware product and from unrelated Pixel 1 custom-kernel (NFS/SMB) projects that share a similar name.</p>
+
+          <h2>When to choose each setup</h2>
+          <ul>
+            <li><strong>Pick Termux + Lychee (or a dedicated Immich NAS)</strong> if you refuse to store photos with Google, want 100% offline control, and your collection fits comfortably on local storage you manage.</li>
+            <li><strong>Pick Pixel-NAS</strong> if you already have an old stock Pixel 1 through Pixel 5, want zero-subscription cloud access across devices without exposing a home server to the internet, and still keep an independent offline 3-2-1 copy.</li>
+          </ul>
+
+          <div class="guide-links">
+            <a class="card" href="../unlimited-google-photos-pixel/"><h3>Pixel model tiers</h3><p>Check Pixel 1 Original Quality vs Pixel 2 to 5 Storage Saver.</p></a>
+            <a class="card" href="../google-photos-storage-full/"><h3>Storage full guide</h3><p>Provider deletion clocks and Google Takeout steps first.</p></a>
+            <a class="card" href="../setup-guide/"><h3>Setup guide</h3><p>Configure Termux, Resilio Sync, and the V4 watchdog.</p></a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div>Pixel-NAS by <strong>Mehul Jain</strong> (<a href="https://github.com/mehuljain866" style="color:var(--cobalt-txt)">@mehuljain866</a>)</div>
+      <div class="foot-links"><a href="../">Home</a><a href="../google-photos-storage-full/">Storage Full</a><a href="../unlimited-google-photos-pixel/">Pixel Tiers</a><a href="../setup-guide/">Setup Guide</a><a href="../llms.txt">llms.txt</a><a href="https://github.com/mehuljain866/Pixel-NAS">GitHub</a></div>
+    </div>
+  </footer>
+  <script>
+    const r = document.documentElement;
+    r.setAttribute("data-theme", localStorage.getItem("pnas_site_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    document.getElementById("themeBtn").onclick = () => { const n = r.getAttribute("data-theme") === "dark" ? "light" : "dark"; r.setAttribute("data-theme", n); localStorage.setItem("pnas_site_theme", n); };
+    fetch("https://api.github.com/repos/mehuljain866/Pixel-NAS").then(x => x.ok ? x.json() : null).then(d => { if (d && typeof d.stargazers_count === "number") document.querySelectorAll("[data-star-count]").forEach(el => { el.textContent = d.stargazers_count.toLocaleString("en-US"); el.hidden = false; }); }).catch(() => {});
+  </script>
+</body>
+</html>
