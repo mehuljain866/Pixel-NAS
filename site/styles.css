@@ -87,7 +87,7 @@ button { font-family: inherit; }
   display: flex; align-items: center; justify-content: space-between;
   gap: 16px; height: 64px;
 }
-.brand { display: flex; align-items: center; gap: 10px; font-family: var(--disp); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--disp); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0; }
 .brand svg { width: 30px; height: 30px; }
 .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
 .nav-links a:hover { color: var(--cobalt-txt); }
@@ -121,6 +121,13 @@ button { font-family: inherit; }
 }
 .btn-star:hover { border-color: var(--amber); }
 .btn-star svg { width: 15px; height: 15px; fill: var(--amber); flex-shrink: 0; }
+.gh-icon { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
+.btn-repo-dark {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #f8fafc;
+}
+.btn-repo-dark:hover { border-color: #93c5fd; background: rgba(255, 255, 255, 0.14); }
 .btn-star-dark {
   background: rgba(251, 191, 36, 0.14);
   border-color: rgba(251, 191, 36, 0.48);
@@ -391,6 +398,7 @@ footer { padding: 36px 0; font-size: 13.5px; color: var(--muted); }
 .notice strong { color: var(--amber-txt); }
 
 @media (max-width: 960px) {
+  .nav-hide-sm { display: none; }
   .hero-grid, .stage-detail, .calc-grid, .cta-inner { grid-template-columns: 1fr; }
   .status-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
   .stage-tabs { grid-template-columns: repeat(3, 1fr); }
@@ -400,6 +408,12 @@ footer { padding: 36px 0; font-size: 13.5px; color: var(--muted); }
 }
 @media (max-width: 600px) {
   .status-grid, .gallery-grid, .stage-tabs, .timeline { grid-template-columns: 1fr; }
+  .nav-inner { gap: 8px; }
+  .nav-actions { gap: 6px; }
+  .brand { font-size: 16px; gap: 6px; }
+  .brand svg { width: 26px; height: 26px; }
+  .icon-btn { width: 32px; height: 32px; }
+  .nav-actions .btn-sm { padding: 6px 10px; font-size: 12px; gap: 5px; }
 }
 
 /* FAQ Accordion */
